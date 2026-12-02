@@ -32,7 +32,11 @@ export const metadata: Metadata = {
 export default function GamesPage() {
   return (
     <main className={styles.main}>
-      <h1>Games</h1>
+      <div className="mb-5">
+        <span className="portfolio-kicker">Browser arcade</span>
+        <h1>Games</h1>
+        <p className="text-sm text-slate-600 sm:text-base">Choose a game and play directly in your browser.</p>
+      </div>
       <ul className={styles.list}>
         <li className={styles.item}>
           <PrefetchLink
@@ -47,10 +51,8 @@ export default function GamesPage() {
                 alt="2048 game preview"
                 width={602}
                 height={470}
-                quality={100}
-                sizes="(max-width: 768px) 4rem, (max-width: 1200px) 5rem, 6rem"
-                className={styles.logoImage}
-                priority
+                quality={75}
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 42vw, 320px"
               />
             </div>
           </PrefetchLink>
@@ -64,10 +66,8 @@ export default function GamesPage() {
                 alt="tetris game preview"
                 width={602}
                 height={470}
-                quality={100}
-                sizes="(max-width: 768px) 4rem, (max-width: 1200px) 5rem, 6rem"
-                className={styles.logoImage}
-                priority
+                quality={75}
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 42vw, 320px"
               />
             </div>
           </PrefetchLink>
@@ -75,20 +75,18 @@ export default function GamesPage() {
         <li className={styles.item}>
           <PrefetchLink
             href="/games/metrotrade"
-            title="Play Metropolotan Trader"
+            title="Play Metropolitan Trader"
             className={styles.blockLink}
           >
-            <span>Metropolotan Trader</span>
+            <span>Metropolitan Trader</span>
             <div className={styles.preview}>
               <Image
                 src="/images/metrotrade.png"
                 alt="Metrotrade preview"
                 width={602}
                 height={470}
-                quality={100}
-                sizes="(max-width: 768px) 4rem, (max-width: 1200px) 5rem, 6rem"
-                className={styles.logoImage}
-                priority
+                quality={75}
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 42vw, 320px"
               />
             </div>
           </PrefetchLink>
