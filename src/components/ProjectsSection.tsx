@@ -6,6 +6,7 @@ import { MotionDiv } from "@/components/MotionDiv";
 
 interface Project {
   title: string;
+  shortTitle?: string;
   role: string;
   period: string;
   description: string[];
@@ -443,7 +444,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               const active = index === clampedActiveProjectIndex;
               const accent = palette[index % palette.length];
               const projectLink = project.liveUrl ?? getProjectLink(project.title);
-              const displayTitle = project.title.split(":")[0].trim();
+              const displayTitle = project.shortTitle ?? project.title.split(":")[0].trim();
 
               return (
                 <div
@@ -538,7 +539,7 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                             rel="noopener noreferrer"
                             className="inline-flex min-h-[34px] items-center rounded-full border border-slate-300/80 bg-white/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-700 shadow-[0_10px_22px_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-400 hover:bg-white hover:text-slate-900 hover:shadow-[0_14px_30px_rgba(15,23,42,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/40 active:scale-[0.99]"
                           >
-                            Live site
+                            {projectLink.startsWith("https://github.com/") ? "GitHub" : "Live site"}
                           </a>
                         )}
                       </div>
