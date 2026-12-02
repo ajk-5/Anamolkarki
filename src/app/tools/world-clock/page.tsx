@@ -5,7 +5,7 @@ export { metadata };
 
 export default function Page() {
   return (
-    <PageShell>
+    <PageShell variant="content">
       <InnerPage />
     </PageShell>
   );
