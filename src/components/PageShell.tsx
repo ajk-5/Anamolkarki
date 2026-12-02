@@ -1,15 +1,22 @@
-import React from "react";
+import type { ReactNode } from "react";
 
 type Props = {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  variant?: "content" | "workspace";
 };
 
-export default function PageShell({ children, className = "" }: Props) {
+/** Shared homepage-inspired frame. Interactive workspaces retain their own contrast. */
+export default function PageShell({ children, className = "", variant = "workspace" }: Props) {
   return (
-    <div className={["relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8", className].join(" ")}>
-      <div className="card-surface p-5 sm:p-6 lg:p-8">
-        {children}
+    <div className={["portfolio-page relative z-10", className].join(" ")}>
+      <div className="portfolio-frame">
+        <div className={[
+          variant === "content" ? "portfolio-content portfolio-panel" : "portfolio-workspace",
+          "p-3 sm:p-5 lg:p-6",
+        ].join(" ")}>
+          {children}
+        </div>
       </div>
     </div>
   );
