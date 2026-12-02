@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import MagneticButton from "@/components/MagneticButton";
 
@@ -11,6 +11,7 @@ const SLIDE_COUNT = PROJECTS.length + 1; // +1 for intro slide
 
 export default function ProjectsPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
 
@@ -34,8 +35,9 @@ export default function ProjectsPage() {
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {
       const el = scrollRef.current;
-      if (!el) return;
+      if (!el || e.ctrlKey) return;
       const target = e.target as HTMLElement | null;
+      if (!target || !el.contains(target)) return;
       const inner = target?.closest<HTMLElement>("[data-project-scroll]");
       if (inner) {
         const canScrollY = inner.scrollHeight > inner.clientHeight + 1;
@@ -65,7 +67,7 @@ export default function ProjectsPage() {
     let moved = false;
 
     const onDown = (e: PointerEvent) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("[data-project-scroll]")) return;
       if (target?.closest("a,button,input,textarea,select,label")) return;
@@ -114,7 +116,7 @@ export default function ProjectsPage() {
       const el = scrollRef.current;
       if (!el) return;
       const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      if (target?.closest("input,textarea,select,button,a,[contenteditable=true]")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") {
         el.scrollBy({ left: el.clientWidth, behavior: "smooth" });
       } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
@@ -132,8 +134,8 @@ export default function ProjectsPage() {
   const goTo = useCallback((i: number) => {
     const el = scrollRef.current;
     if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
-  }, []);
+    el.scrollTo({ left: Math.max(0, Math.min(i, SLIDE_COUNT - 1)) * el.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [reducedMotion]);
 
   return (
     <main className="relative h-stage w-full overflow-hidden text-slate-100">
@@ -164,36 +166,19 @@ export default function ProjectsPage() {
         <span aria-hidden="true">{"→"}</span>
       </div>
 
-      {/* Bottom dot nav */}
-      <nav
-        aria-label="Projects"
-        className="pointer-events-auto absolute bottom-4 left-1/2 z-30 -translate-x-1/2"
-      >
-        <ul className="flex max-w-[90vw] items-center gap-2 overflow-x-auto rounded-full border border-white/15 bg-black/35 px-3 py-2 backdrop-blur">
-          <li>
-            <button
-              type="button"
-              onClick={() => goTo(0)}
-              aria-label="Intro"
-              aria-current={active === 0 ? "true" : undefined}
-              className={`btn-dot ${active === 0 ? "btn-dot-active" : ""}`}
-            />
-          </li>
-          {PROJECTS.map((p, i) => {
-            const idx = i + 1;
-            return (
-              <li key={p.shortTitle}>
-                <button
-                  type="button"
-                  onClick={() => goTo(idx)}
-                  aria-label={`Go to ${p.shortTitle}`}
-                  aria-current={active === idx ? "true" : undefined}
-                  className={`btn-dot ${active === idx ? "btn-dot-active" : ""}`}
-                />
-              </li>
-            );
-          })}
-        </ul>
+      {/* Compact project selector, matching the homepage controls. */}
+      <nav aria-label="Projects" className="absolute bottom-3 left-1/2 z-30 w-[min(94%,36rem)] -translate-x-1/2">
+        <div className="flex items-center gap-2 rounded-[22px] border border-white/50 bg-white/90 p-2 text-slate-900 shadow-xl backdrop-blur">
+          <button type="button" className="portfolio-action shrink-0" disabled={active === 0} onClick={() => goTo(active - 1)} aria-label="Previous project">←</button>
+          <label htmlFor="project-select" className="sr-only">Select project</label>
+          <select id="project-select" className="portfolio-field min-w-0 flex-1" value={active} onChange={(event) => goTo(Number(event.target.value))}>
+            <option value={0}>Projects · Overview</option>
+            {PROJECTS.map((project, index) => (
+              <option key={project.shortTitle} value={index + 1}>{String(index + 1).padStart(2, "0")} · {project.shortTitle}</option>
+            ))}
+          </select>
+          <button type="button" className="portfolio-action shrink-0" disabled={active === SLIDE_COUNT - 1} onClick={() => goTo(active + 1)} aria-label="Next project">→</button>
+        </div>
       </nav>
 
       <div
@@ -205,22 +190,22 @@ export default function ProjectsPage() {
           aria-label="Introduction"
           className="relative flex h-full w-screen shrink-0 snap-center items-center px-4 sm:px-10 lg:px-16"
         >
-          <div className="mx-auto grid w-full max-w-6xl items-center gap-6 sm:gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="portfolio-frame mx-auto grid max-h-[calc(100%_-_5rem)] w-full max-w-6xl items-center gap-4 overflow-y-auto sm:gap-6 lg:grid-cols-[1.1fr_0.9fr]" data-project-scroll>
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="space-y-6"
+              className="portfolio-content portfolio-panel space-y-4 p-5 sm:space-y-6 sm:p-8"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-200/80">
+              <span className="portfolio-kicker">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sky-300 shadow-[0_0_14px_rgba(140,201,240,0.7)]" />
                 {PROJECTS.length} projects {"·"} 2023–today
               </span>
               <h1 className="font-display text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
                 Projects.
               </h1>
-              <p className="max-w-xl text-base text-slate-300/90 sm:text-lg">
+              <p className="max-w-xl text-base text-slate-700 sm:text-lg">
                 Selected personal and academic projects in web development and applied AI. Scroll, swipe, or
                 use the arrow keys to flip through. Each card has the full stack, scope, and
                 links.
@@ -229,11 +214,7 @@ export default function ProjectsPage() {
                 <MagneticButton size="lg" onClick={() => goTo(1)}>
                   Start the tour
                 </MagneticButton>
-                <Link href="/contact">
-                  <MagneticButton size="lg" variant="outline">
-                    Talk to me
-                  </MagneticButton>
-                </Link>
+                <Link href="/contact" className="portfolio-action">Talk to me</Link>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
                 {PROJECTS.slice(0, 5).map((p, i) => (
@@ -241,7 +222,7 @@ export default function ProjectsPage() {
                     key={p.shortTitle}
                     type="button"
                     onClick={() => goTo(i + 1)}
-                    className="footer-link gap-2"
+                    className="portfolio-chip gap-2"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-sky-200" />
                     {p.shortTitle}
@@ -251,11 +232,11 @@ export default function ProjectsPage() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.94 }}
+              initial={reducedMotion ? false : { opacity: 0, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: false, amount: 0.4 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="relative mx-auto aspect-square w-full max-w-md"
+              className="relative mx-auto hidden aspect-square w-full max-w-md lg:block"
               aria-hidden="true"
             >
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-sky-400/30 via-fuchsia-400/30 to-amber-300/30 blur-3xl" />
@@ -289,30 +270,30 @@ export default function ProjectsPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.3 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="card-surface relative mx-auto flex h-[min(86%,640px)] w-full max-w-6xl flex-col gap-3 overflow-hidden p-3.5 sm:gap-5 sm:p-7 md:p-9 lg:h-[min(78%,640px)] lg:flex-row"
+                className="portfolio-frame relative mx-auto mb-12 flex h-[min(78%,640px)] w-full max-w-6xl flex-col gap-3 overflow-hidden sm:gap-5 lg:flex-row"
               >
                 <div
-                  className={`pointer-events-none absolute -inset-24 bg-gradient-to-br ${p.gradient} blur-2xl`}
+                  className={`pointer-events-none absolute inset-0 rounded-[28px] bg-gradient-to-br ${p.gradient}`}
                   aria-hidden="true"
                 />
                 <div
-                  className="pointer-events-none absolute right-2 top-2 select-none font-display text-[clamp(80px,16vw,220px)] font-semibold leading-none tracking-tighter text-white/[0.05]"
+                  className="pointer-events-none absolute right-2 top-2 select-none font-display text-[clamp(80px,16vw,220px)] font-semibold leading-none tracking-tighter text-slate-950/10"
                   aria-hidden="true"
                 >
                   {num}
                 </div>
 
-                <div className="relative z-10 flex min-w-0 flex-col gap-2.5 sm:gap-4 lg:flex-1 lg:max-w-[55%]">
+                <div className="portfolio-content portfolio-panel relative z-10 flex min-h-0 min-w-0 flex-col gap-2.5 overflow-y-auto p-3 sm:gap-4 sm:p-5 lg:flex-1 lg:max-w-[55%]" data-project-scroll>
                   <div className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.25em]">
-                    <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-slate-200/85 sm:px-3 sm:py-1">
+                    <span className="portfolio-chip">
                       {p.period}
                     </span>
-                    <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-slate-200/85 sm:px-3 sm:py-1">
+                    <span className="portfolio-chip">
                       {p.role}
                     </span>
                   </div>
 
-                  <h2 className="font-display text-xl font-semibold leading-tight text-white sm:text-3xl md:text-4xl">
+                  <h2 className="font-display text-xl font-semibold leading-tight text-slate-900 sm:text-3xl md:text-4xl">
                     {p.title}
                   </h2>
 
@@ -320,7 +301,7 @@ export default function ProjectsPage() {
                     {p.stack.map((s) => (
                       <span
                         key={s}
-                        className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-slate-200/90"
+                        className="portfolio-chip"
                       >
                         {s}
                       </span>
@@ -329,27 +310,23 @@ export default function ProjectsPage() {
 
                   <div className="flex flex-wrap gap-2 pt-1 lg:mt-auto lg:pt-2">
                     {p.caseStudyHref && (
-                      <Link href={p.caseStudyHref}>
-                        <MagneticButton size="sm">Case study</MagneticButton>
-                      </Link>
+                      <Link href={p.caseStudyHref} className="portfolio-action">Case study</Link>
                     )}
                     {p.liveUrl && (
-                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <MagneticButton size="sm" variant="outline">
-                          {p.liveUrl.startsWith("https://github.com/") ? "GitHub" : "Live site"}
-                        </MagneticButton>
+                      <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="portfolio-action">
+                        {p.liveUrl.startsWith("https://github.com/") ? "GitHub" : "Live site"}
                       </a>
                     )}
                   </div>
                 </div>
 
-                <div className="relative z-10 flex min-h-0 min-w-0 flex-1 flex-col rounded-2xl border border-white/15 bg-black/25 p-3 backdrop-blur sm:p-5">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-300/80">
+                <div className="portfolio-content portfolio-panel relative z-10 flex min-h-0 min-w-0 flex-1 flex-col p-3 sm:p-5">
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.25em] text-slate-600">
                     Scope
                   </div>
                   <ul
                     data-project-scroll
-                    className="no-scrollbar mt-2 flex-1 space-y-1.5 overflow-y-auto pr-2 text-[13px] text-slate-200/90 sm:space-y-2 sm:text-sm"
+                    className="no-scrollbar mt-2 flex-1 space-y-1.5 overflow-y-auto pr-2 text-sm text-slate-800 sm:space-y-2"
                   >
                     {p.description.map((line, idx) => (
                       <li key={idx} className="flex items-start gap-2">
