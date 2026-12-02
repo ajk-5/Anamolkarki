@@ -5,125 +5,7 @@ import { motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import MagneticButton from "@/components/MagneticButton";
 
-type Project = {
-  title: string;
-  shortTitle: string;
-  role: string;
-  period: string;
-  stack: string[];
-  description: string[];
-  caseStudyHref?: string;
-  liveUrl?: string;
-  gradient: string;
-};
-
-const PROJECTS: Project[] = [
-  {
-    title: "90STIMES.COM — The Nineties Times",
-    shortTitle: "90sTimes",
-    role: "Chef de projet · Développeur",
-    period: "Février 2025 → Juillet 2025",
-    stack: ["Next.js", "ASP.NET Web API", "PostgreSQL", "Nginx", "Docker"],
-    description: [
-      "Site web : 90stimes.com",
-      "Frontend Next.js, backend ASP.NET Web API, PostgreSQL, reverse proxy Nginx",
-      "Cartes via OpenStreetMap (Leaflet prévu) et météo via API MET Norway (Location Forecast 2.0)",
-      "Personnalisation par adresse IP pour les actualités et la météo locale",
-      "Contenu : articles tech, géopolitique, recettes de cocktails (18+), jeux en ligne, outils",
-      "Authentification via Google OAuth ou inscription classique",
-      "Fonctionnalités sociales : likes, commentaires, questions-réponses",
-      "Mise en place en cours dans Docker pour le déploiement",
-    ],
-    caseStudyHref: "/90stimes.com",
-    liveUrl: "https://www.90stimes.com",
-    gradient: "from-fuchsia-400/40 via-rose-300/30 to-amber-200/20",
-  },
-  {
-    title: "Paris-Guru — Guide intelligent pour Paris",
-    shortTitle: "Paris-Guru",
-    role: "Chef de projet · Développeur",
-    period: "Août 2025 → en cours",
-    stack: ["React Native", "ASP.NET", "Python (Django)", "Next.js", "PostgreSQL + PostGIS", "Redis"],
-    description: [
-      "Application mobile Android et iOS développée en React Native",
-      "Backend Web API ASP.NET en C#, modules IA et machine learning en Python (Django)",
-      "Interface web Next.js connectée à la plateforme",
-      "Base de données PostgreSQL avec extension PostGIS",
-      "Cache applicatif Redis pour les notifications contextuelles",
-      "Guide intelligent avec alertes sur le patrimoine historique, culturel et artistique à proximité",
-      "Suggestions d'événements, restaurants, clubs, jeux et activités touristiques",
-      "Billetterie et réservations intégrées pour les utilisateurs",
-    ],
-    gradient: "from-sky-400/40 via-cyan-300/30 to-emerald-200/20",
-  },
-  {
-    title: "NavXpert — Application web de navigation",
-    shortTitle: "NavXpert",
-    role: "Développeur",
-    period: "Septembre 2024 → Février 2025",
-    stack: ["C#", "ASP.NET", "React + TS", "PostgreSQL", "EF Core", "Leaflet", "Nginx"],
-    description: [
-      "Site web : navxpert.anamolkarki.com",
-      "Solution numérique pour le web et le mobile",
-      "Stack : C#, ASP.NET, React, TypeScript, PostgreSQL, Entity Framework, Leaflet.js, OpenStreetMap",
-      "Reverse proxy Nginx",
-      "API Île-de-France Mobilités avec polling temps réel",
-      "Détection des perturbations de trajets",
-      "Alertes par e-mail et SMS pour les interruptions",
-      "Suggestions d'itinéraires alternatifs",
-      "Cartes interactives Leaflet.js + OpenStreetMap",
-      "Méthodologie Agile",
-    ],
-    liveUrl: "https://navxpert.anamolkarki.com",
-    gradient: "from-emerald-400/40 via-teal-300/30 to-cyan-200/20",
-  },
-  {
-    title: "É-Conomitiens — Suivi de la consommation électrique",
-    shortTitle: "É-Conomitiens",
-    role: "Développeur",
-    period: "Mars 2024 → Juillet 2024",
-    stack: ["C#", "WPF (MVVM)", "XAML", "MySQL", "Arduino", "UML"],
-    description: [
-      "Application desktop de suivi énergétique",
-      "Stack : C#, WPF (MVVM), XAML, MySQL, Arduino, UML",
-      "Surveillance temps réel de la consommation d'énergie",
-      "Gestion agile via la méthode Scrum",
-      "Livraison rapide et adaptée aux besoins du client",
-    ],
-    liveUrl: "https://github.com/ajk-5/E-CONOMITIENS",
-    gradient: "from-amber-300/40 via-orange-300/30 to-rose-200/20",
-  },
-  {
-    title: "ESIEAccasion — Marketplace second-hand",
-    shortTitle: "ESIEAccasion",
-    role: "Chef de projet · Développeur",
-    period: "Septembre 2023 → Février 2024",
-    stack: ["PHP", "MySQL", "HTML/CSS", "MVC"],
-    description: [
-      "Plateforme en ligne pour articles d'occasion entre étudiants",
-      "Stack : PHP, MySQL, HTML/CSS, modèle MVC",
-      "Système de messagerie pour les échanges",
-      "Système d'évaluation pour la confiance entre vendeurs et acheteurs",
-    ],
-    liveUrl: "https://github.com/ajk-5/Accassion",
-    gradient: "from-violet-400/40 via-fuchsia-300/30 to-rose-200/20",
-  },
-  {
-    title: "Astavoid — Jeu des mines spatial",
-    shortTitle: "Astavoid",
-    role: "Chef de projet · Développeur",
-    period: "Mars 2023 → Juillet 2023",
-    stack: ["JavaScript", "Node.js", "HTML/CSS", "Nunjucks"],
-    description: [
-      "Jeu interactif sur le web",
-      "Stack : JavaScript, Node.js, HTML, CSS, Nunjucks",
-      "Thème spatial avec astéroïdes",
-      "Expérience immersive avec progression et score",
-    ],
-    liveUrl: "https://astavoid.anamolkarki.com",
-    gradient: "from-lime-300/40 via-emerald-300/30 to-teal-200/20",
-  },
-];
+import { PROJECTS } from "@/lib/projects";
 
 const SLIDE_COUNT = PROJECTS.length + 1; // +1 for intro slide
 
@@ -287,7 +169,7 @@ export default function ProjectsPage() {
         aria-label="Projects"
         className="pointer-events-auto absolute bottom-4 left-1/2 z-30 -translate-x-1/2"
       >
-        <ul className="flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-3 py-2 backdrop-blur">
+        <ul className="flex max-w-[90vw] items-center gap-2 overflow-x-auto rounded-full border border-white/15 bg-black/35 px-3 py-2 backdrop-blur">
           <li>
             <button
               type="button"
@@ -339,7 +221,7 @@ export default function ProjectsPage() {
                 Projects.
               </h1>
               <p className="max-w-xl text-base text-slate-300/90 sm:text-lg">
-                Selected work — products I&apos;ve led or shipped end-to-end. Scroll, swipe, or
+                Selected personal and academic projects in web development and applied AI. Scroll, swipe, or
                 use the arrow keys to flip through. Each card has the full stack, scope, and
                 links.
               </p>
@@ -454,7 +336,7 @@ export default function ProjectsPage() {
                     {p.liveUrl && (
                       <a href={p.liveUrl} target="_blank" rel="noopener noreferrer">
                         <MagneticButton size="sm" variant="outline">
-                          Live site
+                          {p.liveUrl.startsWith("https://github.com/") ? "GitHub" : "Live site"}
                         </MagneticButton>
                       </a>
                     )}
