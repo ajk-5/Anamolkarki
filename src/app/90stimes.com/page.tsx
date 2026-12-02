@@ -59,18 +59,18 @@ const visitorHighlights = [
 
 export default function NinetiesTimesCaseStudyPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 lg:px-8">
+    <main className="portfolio-page">
       {/* Hero */}
-      <section className="card-surface relative overflow-hidden p-6 sm:p-8">
+      <section className="portfolio-surface portfolio-content relative overflow-hidden p-6 sm:p-8">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(56,189,248,0.16),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(34,211,238,0.12),transparent_40%),radial-gradient(circle_at_0%_90%,rgba(245,158,11,0.10),transparent_55%)]" />
         <div className="relative z-10">
-          <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+          <p className="portfolio-kicker">
             Project spotlight
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl font-display">
-            The Nineties Times <span className="text-sky-200">(90sTimes)</span>
+          <h1 className="portfolio-heading mt-3">
+            The Nineties Times <span className="text-sky-800">(90sTimes)</span>
           </h1>
-          <p className="mt-3 max-w-3xl text-sm text-slate-200/85 sm:text-base">
+          <p className="mt-3 max-w-3xl text-sm text-slate-800 sm:text-base">
             A retro, 90s-themed content platform that feels like opening a time
             capsule: editorials, quizzes, a pop-culture vault, arcade mini-games,
             a cocktail lounge, weather, and crypto pages—wrapped in a magazine
@@ -90,11 +90,11 @@ export default function NinetiesTimesCaseStudyPage() {
               href={API_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-outline"
+              className="portfolio-action"
             >
               API endpoint
             </a>
-            <Link href="/projects" className="btn-ghost">
+            <Link href="/projects" className="portfolio-action">
               Back to projects
             </Link>
           </div>
@@ -103,12 +103,12 @@ export default function NinetiesTimesCaseStudyPage() {
             {featurePillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur"
+                className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur"
               >
-                <h2 className="text-base font-semibold text-white">
+                <h2 className="text-base font-semibold text-slate-950">
                   {pillar.title}
                 </h2>
-                <p className="mt-2 text-sm text-slate-300">
+                <p className="mt-2 text-sm text-slate-700">
                   {pillar.description}
                 </p>
               </div>
@@ -118,16 +118,16 @@ export default function NinetiesTimesCaseStudyPage() {
       </section>
 
       {/* Experience */}
-      <section className="mt-10 grid gap-4 sm:gap-6 lg:grid-cols-3">
+      <section className="mt-6 grid gap-4 sm:gap-6 lg:grid-cols-3">
         {visitorHighlights.map((block) => (
-          <div key={block.title} className="card-surface p-5 sm:p-6">
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+          <div key={block.title} className="portfolio-surface portfolio-content p-5 sm:p-6">
+            <p className="portfolio-kicker">
               Highlights
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-white font-display">
+            <h2 className="mt-2 text-xl font-semibold text-slate-950 font-display">
               {block.title}
             </h2>
-            <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-300">
+            <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-700">
               {block.points.map((point) => (
                 <li key={point}>{point}</li>
               ))}
@@ -137,36 +137,36 @@ export default function NinetiesTimesCaseStudyPage() {
       </section>
 
       {/* Fresh content (marketing-first) */}
-      <section className="mt-10 card-surface p-6 sm:p-8">
-        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+      <section className="mt-6 portfolio-surface portfolio-content p-6 sm:p-8">
+        <p className="portfolio-kicker">
           Fresh content
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-white font-display">
+        <h2 className="mt-2 text-2xl font-semibold text-slate-950 font-display">
           Always something new to open.
         </h2>
-        <p className="mt-3 max-w-3xl text-sm text-slate-300 sm:text-base">
+        <p className="mt-3 max-w-3xl text-sm text-slate-700 sm:text-base">
           Behind the scenes, 90sTimes has an admin back office and an AI-assisted
           publishing pipeline that helps keep the 90s vibe alive—without turning
           the site into modern “news” spam.
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
-            <h3 className="text-sm font-semibold text-white">AI writer</h3>
-            <p className="mt-2 text-sm text-slate-300">
+          <div className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
+            <h3 className="text-sm font-semibold text-slate-950">AI writer</h3>
+            <p className="mt-2 text-sm text-slate-700">
               Admins can request new 90s-focused articles and Q&amp;A content on
               demand.
             </p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
-            <h3 className="text-sm font-semibold text-white">Scheduled series</h3>
-            <p className="mt-2 text-sm text-slate-300">
+          <div className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
+            <h3 className="text-sm font-semibold text-slate-950">Scheduled series</h3>
+            <p className="mt-2 text-sm text-slate-700">
               Recurring drops like “On This Day in the 90s” and “Blast From the
               Past” keep the archive feeling alive.
             </p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
-            <h3 className="text-sm font-semibold text-white">AI quizzes</h3>
-            <p className="mt-2 text-sm text-slate-300">
+          <div className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
+            <h3 className="text-sm font-semibold text-slate-950">AI quizzes</h3>
+            <p className="mt-2 text-sm text-slate-700">
               Generate quizzes by topic and type, then publish instantly or save
               as drafts.
             </p>
@@ -175,14 +175,14 @@ export default function NinetiesTimesCaseStudyPage() {
       </section>
 
       {/* Technical notes (optional) */}
-      <details className="mt-10 card-surface p-6 sm:p-8">
-        <summary className="cursor-pointer select-none text-sm font-semibold text-sky-200 hover:text-sky-100">
+      <details className="mt-6 portfolio-surface portfolio-content p-6 sm:p-8">
+        <summary className="cursor-pointer select-none text-sm font-semibold text-sky-800 hover:text-sky-950">
           Show technical notes (optional)
         </summary>
 
-        <div className="mt-6 space-y-8 text-sm text-slate-300">
+        <div className="mt-6 space-y-8 text-sm text-slate-700">
           <section>
-            <h3 className="text-base font-semibold text-white">Stack</h3>
+            <h3 className="text-base font-semibold text-slate-950">Stack</h3>
             <ul className="mt-2 list-disc list-inside space-y-1">
               <li>Next.js 15 (React 19 + TypeScript) frontend (App Router)</li>
               <li>ASP.NET Core Web API (.NET 8) backend</li>
@@ -192,8 +192,8 @@ export default function NinetiesTimesCaseStudyPage() {
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">Architecture</h3>
-            <pre className="mt-3 overflow-x-auto rounded-3xl border border-white/10 bg-white/5 p-4 text-xs text-slate-200 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
+            <h3 className="text-base font-semibold text-slate-950">Architecture</h3>
+            <pre className="mt-3 overflow-x-auto rounded-3xl border border-slate-900/10 bg-white/70 p-4 text-xs text-slate-800 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
 {`Browser
   |
   |  HTTPS
@@ -217,7 +217,7 @@ PostgreSQL`}
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-950">
               AI content system (details)
             </h3>
             <ul className="mt-2 list-disc list-inside space-y-1">
@@ -249,12 +249,12 @@ PostgreSQL`}
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-950">
               External APIs &amp; services
             </h3>
             <div className="mt-2 grid gap-4 lg:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+              <div className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
+                <p className="portfolio-kicker">
                   Backend (.NET)
                 </p>
                 <ul className="mt-2 list-disc list-inside space-y-1">
@@ -270,8 +270,8 @@ PostgreSQL`}
                   <li>Google OAuth (sign-in/sign-up)</li>
                 </ul>
               </div>
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-[0_22px_60px_rgba(0,0,0,0.35)] backdrop-blur">
-                <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+              <div className="rounded-3xl border border-slate-900/10 bg-white/70 p-4 shadow-[0_12px_30px_rgba(15,23,42,0.10)] backdrop-blur">
+                <p className="portfolio-kicker">
                   Frontend (Next.js + browser)
                 </p>
                 <ul className="mt-2 list-disc list-inside space-y-1">
@@ -287,7 +287,7 @@ PostgreSQL`}
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-950">
               Data model (key entities)
             </h3>
             <ul className="mt-2 list-disc list-inside space-y-1">
@@ -310,7 +310,7 @@ PostgreSQL`}
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">
+            <h3 className="text-base font-semibold text-slate-950">
               Security, privacy, and SEO
             </h3>
             <ul className="mt-2 list-disc list-inside space-y-1">
@@ -335,7 +335,7 @@ PostgreSQL`}
           </section>
 
           <section>
-            <h3 className="text-base font-semibold text-white">Deployment</h3>
+            <h3 className="text-base font-semibold text-slate-950">Deployment</h3>
             <ul className="mt-2 list-disc list-inside space-y-1">
               <li>Docker Compose: Postgres + .NET API + Next.js frontend.</li>
               <li>
@@ -352,14 +352,14 @@ PostgreSQL`}
       </details>
 
       {/* Screenshots */}
-      <section className="mt-10 card-surface p-6 sm:p-8">
-        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+      <section className="mt-6 portfolio-surface portfolio-content p-6 sm:p-8">
+        <p className="portfolio-kicker">
           Portfolio checklist
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-white font-display">
+        <h2 className="mt-2 text-2xl font-semibold text-slate-950 font-display">
           Screenshots to add
         </h2>
-        <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-300">
+        <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-700">
           <li>Home page (“Dial-Up Desktop” cover)</li>
           <li>Category page (“Time Capsule” + Blast From the Past)</li>
           <li>Article detail page (reactions + comments)</li>
@@ -371,14 +371,14 @@ PostgreSQL`}
       </section>
 
       {/* Improvements */}
-      <section className="mt-10 card-surface p-6 sm:p-8">
-        <p className="text-xs uppercase tracking-[0.35em] text-slate-400">
+      <section className="mt-6 portfolio-surface portfolio-content p-6 sm:p-8">
+        <p className="portfolio-kicker">
           Roadmap
         </p>
-        <h2 className="mt-2 text-2xl font-semibold text-white font-display">
+        <h2 className="mt-2 text-2xl font-semibold text-slate-950 font-display">
           What I’d improve next
         </h2>
-        <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-300">
+        <ul className="mt-4 list-disc list-inside space-y-2 text-sm text-slate-700">
           <li>Richer admin moderation tools (bulk review, shadow-bans, audit logs)</li>
           <li>Durable background job storage (Redis/DB) for horizontal scaling</li>
           <li>Deeper analytics dashboards (performance and engagement funnels)</li>
