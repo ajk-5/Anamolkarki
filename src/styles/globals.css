@@ -429,6 +429,7 @@ h3,
   padding: clamp(12px, 2vw, 24px) clamp(12px, 3vw, 32px) 2rem;
   min-width: 0;
 }
+.portfolio-page.max-w-4xl { max-width: 56rem; }
 .portfolio-frame {
   position: relative;
   min-width: 0;
