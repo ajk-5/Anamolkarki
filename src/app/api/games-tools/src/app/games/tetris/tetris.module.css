@@ -36,7 +36,7 @@
 
 .info{
   padding:14px 16px;
-  border-radius:16px;
+  border-radius:var(--portfolio-inner-radius, 22px);
   background:var(--panel);
   border:1px solid var(--panel-border);
   backdrop-filter:blur(10px);
@@ -53,7 +53,7 @@
 .value{font-weight:700}
 .container select,
 .container button,
-.container input[type="range"]{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);background:#2b0a79; color:#fff}
+.container input[type="range"]{width:100%;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,0.2);background:var(--surface-strong); color:#fff}
 .container button{cursor:pointer}
 .info small{opacity:.8}
 .settings summary{cursor:pointer;margin:6px 0}
