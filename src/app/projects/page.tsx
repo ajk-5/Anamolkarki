@@ -95,7 +95,7 @@ export default function ProjectsPage() {
       if (moved) {
         const w = el.clientWidth;
         const idx = Math.round(el.scrollLeft / w);
-        el.scrollTo({ left: idx * w, behavior: "smooth" });
+        el.scrollTo({ left: idx * w, behavior: reducedMotion ? "auto" : "smooth" });
       }
     };
 
@@ -109,7 +109,7 @@ export default function ProjectsPage() {
       el.removeEventListener("pointerup", onUp);
       el.removeEventListener("pointercancel", onUp);
     };
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -118,18 +118,18 @@ export default function ProjectsPage() {
       const target = e.target as HTMLElement | null;
       if (target?.closest("input,textarea,select,button,a,[contenteditable=true]")) return;
       if (e.key === "ArrowRight" || e.key === "PageDown") {
-        el.scrollBy({ left: el.clientWidth, behavior: "smooth" });
+        el.scrollBy({ left: el.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
       } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-        el.scrollBy({ left: -el.clientWidth, behavior: "smooth" });
+        el.scrollBy({ left: -el.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
       } else if (e.key === "Home") {
-        el.scrollTo({ left: 0, behavior: "smooth" });
+        el.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
       } else if (e.key === "End") {
-        el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+        el.scrollTo({ left: el.scrollWidth, behavior: reducedMotion ? "auto" : "smooth" });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  }, [reducedMotion]);
 
   const goTo = useCallback((i: number) => {
     const el = scrollRef.current;
@@ -183,7 +183,7 @@ export default function ProjectsPage() {
 
       <div
         ref={scrollRef}
-        className="no-scrollbar flex h-full w-full cursor-grab snap-x snap-mandatory overflow-x-auto overflow-y-hidden scroll-smooth select-none touch-pan-x"
+        className="no-scrollbar flex h-full w-full cursor-grab snap-x snap-mandatory overflow-x-auto overflow-y-hidden select-none touch-pan-x"
       >
         {/* INTRO */}
         <section
@@ -283,7 +283,7 @@ export default function ProjectsPage() {
                   {num}
                 </div>
 
-                <div className="portfolio-content portfolio-panel relative z-10 flex min-h-0 min-w-0 flex-col gap-2.5 overflow-y-auto p-3 sm:gap-4 sm:p-5 lg:flex-1 lg:max-w-[55%]" data-project-scroll>
+                <div className="portfolio-content portfolio-panel relative z-10 flex min-h-0 min-w-0 max-h-[58%] flex-col gap-2.5 overflow-y-auto p-3 sm:gap-4 sm:p-5 lg:max-h-none lg:flex-1 lg:max-w-[55%]" data-project-scroll>
                   <div className="flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-[0.25em]">
                     <span className="portfolio-chip">
                       {p.period}
