@@ -2,22 +2,22 @@
 
 .container h1 {
   margin: 0 0 1rem;
-  font-size: 2rem;
+  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.search { display: block; width: 100%; max-width: 400px; margin: 0 auto 1rem; padding: 0.6rem 0.75rem; color: var(--foreground); background: var(--surface); border: 1px solid var(--surface-border); border-radius: 18px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.search { display: block; width: 100%; max-width: 400px; margin: 0 auto 1rem; padding: 0.6rem 0.75rem; color: var(--foreground); background: var(--surface); border: 1px solid var(--surface-border); border-radius: var(--portfolio-inner-radius, 22px); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .search:focus { outline: none; border-color: rgba(140, 201, 240, 0.55); box-shadow: 0 0 0 3px rgba(140, 201, 240, 0.18); }
 
 .grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 }
 
-.card { background: var(--surface); color: var(--foreground); border: 1px solid var(--surface-border); border-radius: 18px; padding: 0.9rem; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.card { background: var(--surface); color: var(--foreground); border: 1px solid var(--surface-border); border-radius: var(--portfolio-inner-radius, 22px); padding: 0.9rem; text-align: center; box-shadow: 0 10px 24px rgba(15,23,42,0.10); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
 .city {
   font-size: 1rem;
