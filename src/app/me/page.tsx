@@ -16,9 +16,9 @@ export default async function MePage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pb-16 pt-14">
-      <div className="card-surface p-6 text-center">
-        <h1 className="text-2xl font-semibold text-slate-100">Welcome to my page!</h1>
+    <main className="portfolio-page max-w-4xl">
+      <div className="portfolio-surface portfolio-content p-6 text-center">
+        <h1 className="portfolio-heading">Welcome to my page!</h1>
       </div>
     </main>
   );

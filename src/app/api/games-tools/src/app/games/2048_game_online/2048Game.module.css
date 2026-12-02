@@ -1,9 +1,9 @@
 /* THEME + BACKGROUND ------------------------------------------------------- */
 .wrapper {
-  /* Purple backdrop + dynamic light position */
-  --bg: #2b0a86;
-  --bg2: #1f085f;
-  --bg3: #14043d;
+  /* Portfolio workspace palette + dynamic light position */
+  --bg: #243b64;
+  --bg2: #1b2546;
+  --bg3: #111827;
   --tiltX: 0deg;
   --tiltY: 0deg;
   --lx: 50%;
@@ -15,11 +15,11 @@
   /* Center content on the page */
   margin: clamp(2px, 0.5vh, 10px) auto;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: var(--portfolio-inner-radius, 22px);
   /* Rich background with spotlight following the pointer */
   background:
     radial-gradient(900px circle at var(--lx) var(--ly), rgba(255,255,255,0.18), transparent 45%),
-    radial-gradient(1400px circle at 60% 10%, #3a17a7 0%, var(--bg) 55%, var(--bg2) 85%, var(--bg3) 100%);
+    radial-gradient(1400px circle at 60% 10%, #4f568d 0%, var(--bg) 55%, var(--bg2) 85%, var(--bg3) 100%);
   color: #e5e7eb;
   position: relative;
   overflow: hidden;

@@ -114,9 +114,13 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <PageShell>
+    <PageShell variant="content">
       <main className={styles.main}>
-        <h1>Tools</h1>
+        <div className="mb-6">
+          <span className="portfolio-kicker">Browser utilities</span>
+          <h1 className="portfolio-heading mt-3">Tools</h1>
+          <p className="mt-2 text-sm text-slate-600 sm:text-base">Free, practical tools for everyday work. Choose a tool to get started.</p>
+        </div>
         <ul className={styles.list}>
           {tools.map((tool) => (
             <li className={styles.item} key={tool.href}>

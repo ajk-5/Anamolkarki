@@ -5,7 +5,7 @@ export { metadata };
 
 export default function GamesPage() {
   return (
-    <PageShell>
+    <PageShell variant="content">
       <InnerPage />
     </PageShell>
   );

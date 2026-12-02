@@ -11,20 +11,21 @@ export default function BarGallery() {
   const activeMeta = categoryMeta[activeTab];
 
   return (
-    <main className="text-slate-100">
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-16 pt-10 lg:px-8">
-        <section className="card-surface relative overflow-hidden p-6 sm:p-8">
+    <main className="portfolio-page">
+      <div className="portfolio-frame">
+      <div className="portfolio-panel portfolio-content flex min-w-0 flex-col gap-6 p-3 sm:gap-8 sm:p-5">
+        <section className="portfolio-panel portfolio-content relative overflow-hidden p-5 sm:p-7">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(140,201,240,0.16),transparent_45%),radial-gradient(circle_at_80%_20%,rgba(239,168,176,0.12),transparent_40%)]" />
           <div className="relative z-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-200/80">
+              <div className="portfolio-kicker">
                 Galerie auto-entrepreneur
                 <span className="h-2 w-2 rounded-full bg-sky-200 shadow-[0_0_16px_rgba(140,201,240,0.7)]" />
               </div>
-              <h1 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">Gestes, outils et verrerie</h1>
-              <p className="max-w-2xl text-slate-200/80">Micro-animations pour visualiser les techniques, le matériel et les verres. Passez la souris pour voir le cue.</p>
+              <h1 className="portfolio-heading">Gestes, outils et verrerie</h1>
+              <p className="max-w-2xl text-slate-800">Micro-animations pour visualiser les techniques, le matériel et les verres. Passez la souris pour voir le cue.</p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/Bar" className="btn-outline">
+                <Link href="/Bar" className="portfolio-action">
                   Retour au portfolio auto-entrepreneur
                 </Link>
                 <Link href="/contact" className="btn-primary">
@@ -34,21 +35,21 @@ export default function BarGallery() {
                   href="/cv/cv_bar_ANAMOL_KARKI.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost"
+                  className="portfolio-action"
                 >
                   Télécharger le CV auto-entrepreneur
                 </Link>
               </div>
             </div>
-            <div className="flex gap-2 rounded-full border border-white/20 bg-white/5 p-1 text-xs shadow-lg">
+            <div className="flex flex-wrap gap-2 rounded-full border border-slate-900/10 bg-white/70 p-1 text-xs shadow-lg">
               {(["methods", "materials", "glasses"] as Category[]).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
                   className={`rounded-full px-3 py-1.5 uppercase tracking-[0.18em] transition ${
                     activeTab === tab
-                      ? "border border-sky-200/35 bg-white/10 text-white"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "border border-sky-300 bg-white text-slate-950"
+                      : "text-slate-700 hover:text-slate-950"
                   }`}
                 >
                   {categoryMeta[tab].title}
@@ -58,17 +59,17 @@ export default function BarGallery() {
           </div>
         </section>
 
-        <section className="card-surface p-4 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <section className="portfolio-surface portfolio-content p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-900/10 pb-4">
             <div>
-              <div className="text-xs uppercase tracking-[0.16em] text-slate-400">Section active</div>
-              <div className="text-lg font-semibold" style={{ color: activeMeta.accent }}>
+              <div className="text-xs uppercase tracking-[0.16em] text-slate-600">Section active</div>
+              <div className="text-lg font-semibold" style={{ borderLeft: `3px solid ${activeMeta.accent}`, paddingLeft: 8 }}>
                 {activeMeta.title}
               </div>
-              <p className="text-sm text-slate-400">{activeMeta.subtitle}</p>
+              <p className="text-sm text-slate-600">{activeMeta.subtitle}</p>
             </div>
             <div className="flex items-center gap-3 text-sm">
-              <div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1">
+              <div className="flex items-center gap-2 rounded-full border border-slate-900/10 bg-white/70 px-3 py-1">
                 <span className="h-2 w-2 rounded-full bg-sky-200 shadow-[0_0_16px_rgba(140,201,240,0.6)]" />
                 {items.length} entrées
               </div>
@@ -81,7 +82,7 @@ export default function BarGallery() {
               return (
                 <MotionDiv
                   key={item.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800/70 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 shadow-[0_15px_60px_rgba(0,0,0,0.45)] transition hover:-translate-y-1 hover:border-cyan-400/40"
+                  className="group flex flex-col overflow-hidden portfolio-panel transition hover:-translate-y-1 hover:border-sky-400/40"
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -179,17 +180,18 @@ export default function BarGallery() {
                   <div className="flex flex-1 flex-col gap-2 p-4">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-lg font-semibold">{item.name}</h3>
-                      <span className="rounded-full border border-slate-800 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-slate-400">
+                      <span className="portfolio-chip">
                         {activeMeta.title}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-300">{item.description}</p>
+                    <p className="text-sm text-slate-700">{item.description}</p>
                   </div>
                 </MotionDiv>
               );
             })}
           </div>
         </section>
+      </div>
       </div>
 
       <style jsx>{`

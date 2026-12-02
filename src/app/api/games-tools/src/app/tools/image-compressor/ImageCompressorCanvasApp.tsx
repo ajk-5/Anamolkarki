@@ -523,7 +523,7 @@ async function computePSNRAgainstOriginalFor(bm: ImageBitmap, out: Blob, bgColor
           font-weight: 650;
           letter-spacing: -0.01em;
         }
-        .app .muted { color: #a1a1aa; }
+        .app .muted { color: var(--muted); }
         .app .header p {
           margin: 8px 0 0;
           font-size: 13px;
@@ -541,9 +541,9 @@ async function computePSNRAgainstOriginalFor(bm: ImageBitmap, out: Blob, bgColor
           }
         }
         .app .card {
-          border: 1px solid rgba(255,255,255,0.08);
-          background: rgba(18,18,22,0.6);
-          border-radius: 18px;
+          border: 1px solid var(--surface-border);
+          background: var(--surface);
+          border-radius: var(--portfolio-inner-radius, 22px);
           padding: 12px;
           box-shadow: 0 10px 30px rgba(0,0,0,0.35);
           width: 100%;
@@ -603,8 +603,8 @@ async function computePSNRAgainstOriginalFor(bm: ImageBitmap, out: Blob, bgColor
           cursor: pointer;
           transition: border-color 0.2s, transform 0.15s;
         }
-        .app .fileChipActive { border-color: rgba(45,212,191,0.6); transform: translateY(-1px); }
-        .app .fileDot { width: 8px; height: 8px; border-radius: 999px; background: #2dd4bf; }
+        .app .fileChipActive { border-color: #7dd3fc; transform: translateY(-1px); }
+        .app .fileDot { width: 8px; height: 8px; border-radius: 999px; background: #7dd3fc; }
         .app .fileName { font-weight: 600; }
         .app .fileMeta { color: #a1a1aa; font-size: 11px; }
         .app .preview {
@@ -638,7 +638,7 @@ async function computePSNRAgainstOriginalFor(bm: ImageBitmap, out: Blob, bgColor
         }
         .app .btnSmall { padding: 8px 10px; font-size: 12px; }
         .app .btnPrimary {
-          background: #fafafa;
+          background: var(--portfolio-gradient);
           border-color: rgba(255,255,255,0.0);
           color: #0a0a0b;
         }

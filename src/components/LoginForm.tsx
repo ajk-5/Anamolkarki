@@ -49,44 +49,44 @@ export default function LoginForm() {
 
   return (
     <div className="w-full">
-      <div className="card-surface w-full max-w-md p-6 sm:p-8 reveal">
-        <h2 className="text-2xl font-semibold text-slate-100 mb-4">
+      <div className="portfolio-content portfolio-panel w-full p-5 sm:p-7 reveal">
+        <h2 className="text-2xl font-semibold text-slate-800 mb-4">
           Login
         </h2>
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <label
-              htmlFor="email"
-              className="block text-sm font-semibold text-slate-300 mb-1"
+              htmlFor="login-email"
+              className="block text-sm font-semibold text-slate-700 mb-1"
             >
               Email
             </label>
             <input
-              id="email"
+              id="login-email"
               name="email"
               type="email"
               placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
-              className="input-field"
+              className="portfolio-field"
               required
             />
           </div>
           <div>
             <label
-              htmlFor="password"
-              className="block text-sm font-semibold text-slate-300 mb-1"
+              htmlFor="login-password"
+              className="block text-sm font-semibold text-slate-700 mb-1"
             >
               Password
             </label>
             <input
-              id="password"
+              id="login-password"
               name="password"
               type="password"
               placeholder="Enter your password"
               value={formData.password}
               onChange={handleChange}
-              className="input-field"
+              className="portfolio-field"
               required
             />
           </div>
@@ -98,7 +98,7 @@ export default function LoginForm() {
             {loading ? "Logging in..." : "Login"}
           </button>
           {message && (
-            <p className="mt-3 text-center text-sm text-slate-300">
+            <p className="mt-3 text-center text-sm text-slate-700">
               {message}
             </p>
           )}
