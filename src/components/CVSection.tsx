@@ -9,8 +9,7 @@ interface CVSectionProps {
 
 const CVSection: React.FC<CVSectionProps> = ({ cvRef, variant = "default" }) => {
   const isCarousel = variant === "carousel";
-  // Assuming the PDF is located at /public/cv/cv_ANAMOL_KARKI.pdf
-  const cvUrl = "../cv/cv_ANAMOL_KARKI.pdf";
+  const cvUrl = "/cv/cv_ANAMOL_KARKI.pdf";
   const secondaryButtonClass = isCarousel
     ? "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300/80 bg-white/70 px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-[0_18px_45px_rgba(15,23,42,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:border-slate-400 hover:text-slate-950 hover:shadow-[0_22px_55px_rgba(15,23,42,0.16)] active:translate-y-0 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/40 disabled:opacity-60 disabled:cursor-not-allowed"
     : "btn-outline";
