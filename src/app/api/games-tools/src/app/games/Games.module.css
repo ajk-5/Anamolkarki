@@ -1,50 +1,62 @@
-.main { color: var(--foreground); min-width: 0; }
-.main h1 {
-  margin: .5rem 0 1.25rem;
-  font-family: var(--font-display), serif;
-  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
-  line-height: 1.1;
-  font-weight: 800;
-}
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
-  gap: 1rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 26px;
+  margin: 44px auto 70px;
 }
-.item {
-  min-width: 0;
-  border: 1px solid var(--portfolio-border);
-  background: var(--surface);
-  border-radius: var(--portfolio-inner-radius);
-  box-shadow: 0 12px 28px rgba(15,23,42,.08);
-  overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
-}
-.item:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(15,23,42,.15); }
-.blockLink {
+.game {
   display: flex;
-  flex-direction: column-reverse;
-  gap: .8rem;
-  padding: .85rem;
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  height: 100%;
-}
-.blockLink:focus-visible { outline: 2px solid #0284c7; outline-offset: -3px; }
-.preview {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg,#bae6fd,#e9d5ff);
-  border-radius: 16px;
-  aspect-ratio: 4 / 3;
+  flex-direction: column;
+  background: #ffdb53;
+  border: 2px solid;
+  border-radius: 14px;
+  box-shadow: 4px 4px var(--ink);
   overflow: hidden;
 }
-.preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (prefers-reduced-motion: reduce) {
-  .item { transition: none; }
-  .item:hover { transform: none; }
+.game:nth-child(2) {
+  background: #ffadd3;
+}
+.game:nth-child(3) {
+  background: #9cedca;
+}
+.game svg {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+}
+.caption {
+  background: #fffdf5;
+  padding: 22px;
+  border-top: 2px solid;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.game .caption h2 {
+  font-size: clamp(38px, 3.3vw, 54px);
+}
+.caption p {
+  margin: 10px 0 22px;
+}
+.caption strong {
+  margin-top: auto;
+  color: white;
+  background: var(--blue);
+  padding: 9px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 2px 2px var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .game,
+  .game svg {
+    transition: transform 0.22s;
+  }
+  .game:hover {
+    transform: translateY(-4px);
+  }
+  .game:hover svg {
+    transform: rotate(4deg) scale(1.05);
+  }
 }

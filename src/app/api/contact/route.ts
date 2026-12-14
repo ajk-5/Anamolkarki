@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
-import { firstContactThisHour, getContactCountForClient, saveContact } from '@/lib/database';
+import { firstContactThisHour, contactRetrySeconds, markNotified, saveContact } from '@/lib/database';
 import { isContactEmailConfigured, sendConfirmation, sendContactEmail } from '@/lib/email';
 
-const HOURLY_LIMIT = 3;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MESSAGE_LENGTH = 5000;
@@ -54,15 +53,15 @@ export async function POST(req: Request) {
     }
     const clientId = getClientId(req);
 
-    const recentCount = await getContactCountForClient(clientId, 1);
-    if (recentCount >= HOURLY_LIMIT) {
+    const retry = await contactRetrySeconds(clientId);
+    if (retry > 0) {
       return NextResponse.json(
-        { error: 'Rate limit exceeded. You can send up to 3 messages per hour.' },
-        { status: 429 }
+        { error: "Limite temporaire atteinte. R?essayez dans " + Math.ceil(retry / 60) + " min." },
+        { status: 429, headers: { "Retry-After": String(retry) } }
       );
     }
 
-    await saveContact(name, email, message, clientId);
+    const id = await saveContact(name, email, message, clientId);
     const savedOnly = {
       success: false,
       saved: true,
@@ -84,6 +83,7 @@ export async function POST(req: Request) {
     }
     let confirmationSent = false;
     try {
+      await markNotified(id);
       if (await firstContactThisHour(email)) {
         confirmationSent = await sendConfirmation(email);
       }

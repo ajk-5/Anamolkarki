@@ -51,7 +51,7 @@ const NavSidebar: React.FC<NavSidebarProps> = ({
         >
                <Image
                  className="w-[40px] md:w-[50px] lg:w-[60px] h-auto"
-                 src="/images/ajklogo.svg"
+                 src="/images/ajk-icon.png"
                  alt="Anamol Karki Logo"
                  width={50}
                  height={50}

@@ -80,19 +80,9 @@ body {
 .mast .wrap {
   height: 84px;
 }
-.brand {
-  font: bold 33px Times;
-  letter-spacing: -2px;
-  gap: 10px;
-}
-.brand span {
-  background: var(--blue);
-  color: white;
-  font: bold 22px monospace;
-  letter-spacing: -1px;
-  padding: 4px 6px 6px;
-  border-radius: 8px;
-  border: 2px solid var(--ink);
+.brand img {
+  width: clamp(100px, 30vw, 136px);
+  height: auto;
 }
 .mast nav {
   gap: clamp(20px, 3vw, 48px);

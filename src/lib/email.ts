@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import nodemailer from 'nodemailer';
 import { confirmation } from './confirmation';
 
@@ -122,6 +124,11 @@ export async function sendConfirmation(email: string) {
     from: { name: 'Anamol Jang Karki', address: config.from },
     to: { name: '', address: email },
     headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
+    attachments: [{
+      filename: 'ajk-dev.png',
+      cid: 'ajk-dev@anamolkarki.com',
+      content: await readFile(path.join(process.cwd(), 'public/images/ajk-dev.png')),
+    }],
     ...confirmation,
   });
   return info.accepted.length > 0;

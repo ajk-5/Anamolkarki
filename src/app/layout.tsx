@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Anamol Jang Karki",
     images: [
       {
-        url: "/images/ajklogo.svg",
+        url: "/images/ajk-icon.png",
         width: 512,
         height: 512,
         alt: "Anamol Jang Karki",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     title: "Anamol Jang Karki - Full-stack Developer",
     description:
       "Full-stack developer portfolio featuring product case studies, tools, games, and UX-focused builds.",
-    images: ["/images/ajklogo.svg"],
+    images: ["/images/ajk-icon.png"],
   },
   robots: {
     index: true,

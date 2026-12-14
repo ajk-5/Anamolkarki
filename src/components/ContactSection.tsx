@@ -15,7 +15,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
 }) => {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<string | null>(null);
-  const [rateLimited, setRateLimited] = useState(false);
   const [sending, setSending] = useState(false);
 
   const handleChange = (
@@ -42,10 +41,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
           ? "Message reçu ! Un e-mail de confirmation vous a été envoyé."
           : "Merci ! Votre message a bien été enregistré.");
         setForm({ name: "", email: "", message: "" });
-      } else if (res.status === 429) {
-        const data = await res.json();
-        setStatus(data.error || "Rate limit reached. Try again later.");
-        setRateLimited(true);
       } else {
         const data = await res.json();
         setStatus(data.error || "Error");
@@ -130,17 +125,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
 
               <div className="portfolio-panel p-4">
-                {rateLimited ? (
-                  <div className="space-y-3 text-center text-sm text-slate-700">
-                    <h3 className="text-base font-semibold text-slate-900">
-                      Contact limit reached
-                    </h3>
-                    <p>
-                      You&apos;ve already sent 3 messages in the past hour. Please try again later.
-                    </p>
-                    {status && <p className="text-xs text-slate-600">{status}</p>}
-                  </div>
-                ) : (
                   <form onSubmit={handleSubmit} className="space-y-3">
                     <h3 className="text-base font-semibold text-slate-900">
                       Envoyer un message
@@ -175,7 +159,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
                     </button>
                     {status && <p role="status" className="text-sm text-center text-slate-600">{status}</p>}
                   </form>
-                )}
               </div>
             </div>
           </MotionDiv>
@@ -254,15 +237,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
               </a>
             </div>
           </div>
-            {rateLimited ? (
-              <div className="mt-6 space-y-3 rounded-2xl border border-slate-800/70 bg-slate-950/60 p-6 text-center text-sm text-slate-200">
-                <h2 className="text-xl font-semibold text-slate-100">
-                  Contact limit reached
-                </h2>
-                <p>You&apos;ve already sent 3 messages in the past hour. Please try again later.</p>
-                {status && <p className="text-xs text-slate-300">{status}</p>}
-              </div>
-            ) : (
               <form
                 onSubmit={handleSubmit}
                 className="mt-6 space-y-3 rounded-2xl border border-slate-800/70 bg-slate-950/60 p-6 max-w-md mx-auto"
@@ -302,7 +276,6 @@ const ContactSection: React.FC<ContactSectionProps> = ({
                 </button>
                 {status && <p className="text-sm text-center text-slate-300">{status}</p>}
               </form>
-            )}
           </MotionDiv>
         </section>
       </footer>

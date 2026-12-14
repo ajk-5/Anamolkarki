@@ -1,10 +1,10 @@
 import InnerPage from "../../api/games-tools/src/app/games/2048_game_online/page";
-import PageShell from "@/components/PageShell";
+import Arcade from "../Arcade";
 
 export default function Page() {
   return (
-    <PageShell>
+    <Arcade name="2048">
       <InnerPage />
-    </PageShell>
+    </Arcade>
   );
 }

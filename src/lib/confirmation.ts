@@ -17,7 +17,7 @@ Cet e-mail est envoyé automatiquement. Si vous ne m’avez pas contacté, vous 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border:2px solid #181820;border-radius:16px;box-shadow:5px 5px #181820">
 <tr><td style="padding:14px 22px;background:#b9abff;border-radius:14px 14px 0 0;border-bottom:2px solid #181820;font:bold 13px monospace;letter-spacing:1px">● ● ● &nbsp; CONTACT_01</td></tr>
 <tr><td style="padding:28px 7%;font:16px/1.6 Arial,Helvetica,sans-serif;color:#181820">
-<div style="font:bold 28px 'Times New Roman',Times,serif"><span style="display:inline-block;background:#354cff;color:white;border:2px solid #181820;border-radius:7px;padding:4px 7px;font:bold 19px monospace">&gt;_</span> AJK</div>
+<img src="cid:ajk-dev@anamolkarki.com" width="146" height="48" alt="AJK" style="display:block;border:0">
 <h1 style="margin:28px 0 22px;font:normal 44px/1 'Times New Roman',Times,serif;letter-spacing:-2px">Message <span style="color:#354cff">reçu</span><span style="color:#ef438b">.</span></h1>
 <p>Bonjour,</p>
 <p>Merci de m’avoir écrit ! Votre message est bien arrivé via mon portfolio. Je le lirai et vous répondrai dès que possible.</p>

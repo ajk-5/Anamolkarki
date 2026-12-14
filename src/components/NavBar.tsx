@@ -34,7 +34,7 @@ const NavBar: React.FC = () => {
           <Link href="/" className="flex items-center mx-auto md:mx-0">
             <Image
               className="w-[40px] md:w-[50px] lg:w-[60px] h-auto"
-              src="/images/ajklogo.svg"
+              src="/images/ajk-icon.png"
               alt="Anamol Karki Logo"
               width={50}
               height={50}

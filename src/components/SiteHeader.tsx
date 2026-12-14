@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,7 +17,7 @@ export default function SiteHeader() {
     <header className="mast">
       <div className="wrap">
         <Link href="/" className="brand" onClick={() => set(false)}>
-          <span>&gt;_</span> AJK
+          <Image src="/images/ajk-dev.svg" width={136} height={45} alt="Anamol Jang Karki ? Accueil" priority />
         </Link>
         <nav
           aria-label="Navigation principale"

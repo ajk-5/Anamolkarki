@@ -147,3 +147,20 @@
   .grid { width: min(100%, var(--board-max), 90vmin); }
 }
 
+
+.grid{background:linear-gradient(135deg,#9cedca,#b9abff);border-color:#181820;box-shadow:3px 3px #181820}
+.tile:nth-child(odd){background:#fffdf5}
+
+
+.grid::before {
+  content: "MetroTrade";
+  position:absolute;
+  inset:16%;
+  display:grid;
+  place-items:center;
+  font: bold clamp(24px,6vmin,68px) Times;
+  letter-spacing:-.06em;
+  color:#182050;
+  transform:rotate(-12deg);
+  pointer-events:none;
+}

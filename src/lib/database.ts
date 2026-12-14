@@ -9,7 +9,7 @@ export async function init() {
     client_id TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW()
   );`;
-  await sql`ALTER TABLE contacts ADD COLUMN IF NOT EXISTS client_id TEXT;`;
+  await sql`ALTER TABLE contacts ADD COLUMN IF NOT EXISTS client_id TEXT, ADD COLUMN IF NOT EXISTS notified_at TIMESTAMPTZ;`;
 }
 
 export async function saveContact(
@@ -19,7 +19,8 @@ export async function saveContact(
   clientId: string
 ) {
   await init();
-  await sql`INSERT INTO contacts (name, email, message, client_id) VALUES (${name}, ${email}, ${message}, ${clientId});`;
+  const { rows } = await sql`INSERT INTO contacts (name, email, message, client_id) VALUES (${name}, ${email}, ${message}, ${clientId}) RETURNING id;`;
+  return Number(rows[0].id);
 }
 
 export async function getContacts() {
@@ -32,14 +33,28 @@ export async function getContacts() {
 export async function firstContactThisHour(email: string) {
   const { rows } = await sql`
     SELECT COUNT(*) AS count FROM contacts
-    WHERE email = ${email} AND created_at >= NOW() - INTERVAL '1 hour'
+    WHERE email = ${email} AND notified_at >= NOW() - INTERVAL '1 hour'
   `;
   return Number(rows[0].count) === 1;
 }
 
-export async function getContactCountForClient(clientId: string, lookbackHours = 24) {
+export async function markNotified(id: number) {
+  await sql`UPDATE contacts SET notified_at = NOW() WHERE id = ${id}`;
+}
+
+// Only SMTP-accepted notifications use the message quota. Bound failed retries separately.
+export async function contactRetrySeconds(clientId: string) {
   await init();
-  const { rows } =
-    await sql`SELECT COUNT(*)::int as count FROM contacts WHERE client_id = ${clientId} AND created_at >= NOW() - (${lookbackHours} || ' hours')::interval;`;
-  return Number(rows[0]?.count ?? 0);
+  const { rows } = await sql`
+    SELECT CEIL(EXTRACT(EPOCH FROM (MAX(blocked_at) + INTERVAL '1 hour' - NOW()))) AS wait
+    FROM (
+      (SELECT notified_at AS blocked_at FROM contacts
+       WHERE client_id = ${clientId} AND notified_at > NOW() - INTERVAL '1 hour'
+       ORDER BY notified_at DESC LIMIT 1 OFFSET 2)
+      UNION ALL
+      (SELECT created_at AS blocked_at FROM contacts
+       WHERE client_id = ${clientId} AND created_at > NOW() - INTERVAL '1 hour'
+       ORDER BY created_at DESC LIMIT 1 OFFSET 9)
+    ) AS limits`;
+  return Number(rows[0]?.wait ?? 0);
 }

@@ -160,42 +160,6 @@ function boardsEqual(a: Board, b: Board) {
   return true;
 }
 
-function useMediaQuery(query: string) {
-  const subscribe = useCallback(
-    (callback: () => void) => {
-      if (typeof window === "undefined" || !window.matchMedia) return () => {};
-      type LegacyMediaQueryList = MediaQueryList & {
-        addListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-        removeListener?: (listener: (event: MediaQueryListEvent) => void) => void;
-        addEventListener?: (type: "change", listener: (event: MediaQueryListEvent) => void) => void;
-        removeEventListener?: (type: "change", listener: (event: MediaQueryListEvent) => void) => void;
-      };
-      const media = window.matchMedia(query) as LegacyMediaQueryList;
-      const onChange = () => callback();
-      if (media.addEventListener) {
-        media.addEventListener("change", onChange);
-      } else {
-        media.addListener?.(onChange);
-      }
-      return () => {
-        if (media.removeEventListener) {
-          media.removeEventListener("change", onChange);
-        } else {
-          media.removeListener?.(onChange);
-        }
-      };
-    },
-    [query]
-  );
-
-  const getSnapshot = useCallback(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return false;
-    return window.matchMedia(query).matches;
-  }, [query]);
-
-  return useSyncExternalStore(subscribe, getSnapshot, () => false);
-}
-
 function useLocalStorageNumber(key: string, fallback: number) {
   const subscribe = useCallback(
     (callback: () => void) => {
@@ -260,7 +224,6 @@ export default function Game() {
   const [storedBest, setStoredBest] = useLocalStorageNumber(LOCAL_BEST_KEY, 0);
   const [merges, setMerges] = useState(0);
   const [moves, setMoves] = useState(0);
-  const locked = useMediaQuery("(max-width: 900px)");
 
   const best = Math.max(score, storedBest);
   const goalReached = merges >= TARGET_MERGES;
@@ -270,8 +233,6 @@ export default function Game() {
     { board: Board; score: number; merges: number; moves: number }[]
   >([]);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const lockSizeRef = useRef(false);
-  const boardRef = useRef<HTMLDivElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   // Focus for keyboard play
@@ -363,8 +324,6 @@ export default function Game() {
 
   // Touch (swipe)
   const onTouchStart = (e: React.TouchEvent) => {
-    // Lock board sizing once player starts interacting to avoid mobile jitter
-    lockSizeRef.current = true;
     const t = e.touches[0];
     touchStart.current = { x: t.clientX, y: t.clientY };
   };
@@ -381,138 +340,6 @@ export default function Game() {
     }
     touchStart.current = null;
   };
-
-  // Measure and fit the board to available viewport space between site header and footer
-  useEffect(() => {
-    const calc = () => {
-      const wrap = wrapperRef.current;
-      const boardEl = boardRef.current;
-      if (!wrap || !boardEl) return;
-
-      // Heights of fixed header and site footer
-      const siteFooter = document.querySelector('body > footer') as HTMLElement | null;
-      const footerH = siteFooter ? siteFooter.getBoundingClientRect().height : 0;
-      const rootStyle = getComputedStyle(document.documentElement);
-      const headerRaw =
-        rootStyle.getPropertyValue('--header-offset') ||
-        rootStyle.getPropertyValue('--header-height') ||
-        '0';
-      const headerH = parseFloat(String(headerRaw));
-      const breakingBar = document.querySelector("[data-component='breaking-bar']") as HTMLElement | null;
-      const barH = breakingBar ? breakingBar.getBoundingClientRect().height : 0;
-      const headerTotal = headerH + barH;
-
-      // Viewport height (accounts for mobile dynamic viewport when available)
-      const viewportH = window.visualViewport?.height ?? window.innerHeight;
-
-      // Wrapper computed spacing
-      const cs = getComputedStyle(wrap);
-      // wrapper margins are ignored in locked layout
-      const padX = parseFloat(cs.paddingLeft || '0') + parseFloat(cs.paddingRight || '0');
-
-      // Main element bottom margin (space above footer)
-      // main margins are ignored in locked layout
-
-      // Local overhead inside wrapper (elements above/below the board)
-      const wrapRect = wrap.getBoundingClientRect();
-      const boardRect = boardEl.getBoundingClientRect();
-      const aboveBoard = Math.max(0, boardRect.top - wrapRect.top);
-      const belowBoard = Math.max(0, wrapRect.height - aboveBoard - boardRect.height);
-      const nonBoard = aboveBoard + belowBoard;
-
-      // Height budget available for a square board, independent of scroll offset
-      const allowance = viewportH - headerTotal - footerH;
-      const maxByHeight = Math.max(0, Math.floor(allowance - nonBoard));
-
-      // Max by wrapper inner width (respect wrapper paddings)
-      const innerW = Math.max(0, wrap.clientWidth - padX);
-
-      // Cap board size on desktop to avoid overly large square on huge monitors
-      const DESKTOP_CAP = 420; // px
-      const cap = locked ? Number.MAX_SAFE_INTEGER : DESKTOP_CAP;
-      const size = Math.max(0, Math.min(maxByHeight, innerW, cap));
-
-      // Apply as CSS var that .board uses for width/height
-      const prev = wrap.style.getPropertyValue('--board-size');
-      const next = `${size}px`;
-      if (prev !== next) wrap.style.setProperty('--board-size', next);
-    };
-
-    // Run after paint to ensure accurate rects
-    const raf = () => requestAnimationFrame(calc);
-    raf();
-
-    // Recompute on resize/orientation but avoid mobile jitter during play by honoring lock
-    const onResize = () => { if (!lockSizeRef.current) raf(); };
-    const onOrientation = () => { lockSizeRef.current = false; raf(); };
-    window.addEventListener('resize', onResize);
-    window.addEventListener('orientationchange', onOrientation);
-    // Visual viewport changes (mobile address bar) - also respect lock
-    const vv = window.visualViewport;
-    const onVvResize = () => { if (!lockSizeRef.current) raf(); };
-    vv?.addEventListener('resize', onVvResize);
-
-    // Observe wrapper/footer size changes
-    const ro = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(() => { if (!lockSizeRef.current) raf(); }) : null;
-    const siteFooter = document.querySelector('body > footer') as HTMLElement | null;
-    const siteHeader = document.querySelector('body > header') as HTMLElement | null;
-    const mainEl = wrapperRef.current?.closest('main') as HTMLElement | null;
-    if (ro && wrapperRef.current) ro.observe(wrapperRef.current);
-    if (ro && siteFooter) ro.observe(siteFooter);
-    if (ro && siteHeader) ro.observe(siteHeader);
-    if (ro && mainEl) ro.observe(mainEl);
-
-    return () => {
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('orientationchange', onOrientation);
-      vv?.removeEventListener('resize', onVvResize);
-      ro?.disconnect();
-    };
-  }, [locked]);
-
-  // Lock the game view between header and footer and disable page scroll (only when locked)
-  useEffect(() => {
-    if (!locked) return;
-    const updateLockHeight = () => {
-      const wrap = wrapperRef.current;
-      if (!wrap) return;
-      const footer = document.querySelector('body > footer') as HTMLElement | null;
-      const footerH = footer ? footer.getBoundingClientRect().height : 0;
-      const viewportH = window.visualViewport?.height ?? window.innerHeight;
-      const rootStyle = getComputedStyle(document.documentElement);
-      const headerRaw =
-        rootStyle.getPropertyValue('--header-offset') ||
-        rootStyle.getPropertyValue('--header-height') ||
-        '0';
-      const headerH = parseFloat(String(headerRaw));
-      const breakingBar = document.querySelector("[data-component='breaking-bar']") as HTMLElement | null;
-      const barH = breakingBar ? breakingBar.getBoundingClientRect().height : 0;
-      const headerTotal = headerH + barH;
-      const h = Math.max(0, Math.floor(viewportH - headerTotal - footerH));
-      wrap.style.setProperty('--lock-height', `${h}px`);
-    };
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    updateLockHeight();
-
-    const onResize = () => updateLockHeight();
-    window.addEventListener('resize', onResize);
-    const vv = window.visualViewport;
-    vv?.addEventListener('resize', onResize);
-    const ro = (typeof ResizeObserver !== 'undefined') ? new ResizeObserver(updateLockHeight) : null;
-    const footer = document.querySelector('body > footer') as HTMLElement | null;
-    const header = document.querySelector('body > header') as HTMLElement | null;
-    if (ro && footer) ro.observe(footer);
-    if (ro && header) ro.observe(header);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('resize', onResize);
-      vv?.removeEventListener('resize', onResize);
-      ro?.disconnect();
-    };
-  }, [locked]);
 
   // Dynamic lighting / 3D tilt (pointer)
   const handlePointerMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -541,8 +368,8 @@ export default function Game() {
 
   return (
     <div
-      className={`${styles.wrapper} ${locked ? styles.locked : ''}`}
-      tabIndex={0}
+      className={styles.wrapper}
+      tabIndex={-1}
       ref={wrapperRef}
       role="application"
       aria-label="2048 merge game board"
@@ -552,20 +379,18 @@ export default function Game() {
       onTouchEnd={onTouchEnd}
     >
       <header className={styles.header}>
-        <div className={styles.brand}>
-          <h1 className={styles.title}>2048 Merge</h1>
-        </div>
+
         <div className={styles.stats}>
           <div className={styles.card} aria-live="polite">
             <div className={styles.label}>Score</div>
             <div className={styles.value}>{score}</div>
           </div>
           <div className={styles.card} aria-live="polite">
-            <div className={styles.label}>Best</div>
+            <div className={styles.label}>Record</div>
             <div className={styles.value}>{best}</div>
           </div>
           <div className={styles.card} aria-live="polite">
-            <div className={styles.label}>Merges</div>
+            <div className={styles.label}>Fusions</div>
             <div className={styles.value}>
               {merges}/{TARGET_MERGES}
             </div>
@@ -574,11 +399,11 @@ export default function Game() {
       </header>
 
       <div className={styles.controls}>
-        <button className={styles.btn} onClick={startNew} aria-label="New game">
-          New Game
+        <button className={styles.btn} onClick={startNew} aria-label="Rejouer">
+          Rejouer
         </button>
-        <button className={styles.btn} onClick={undo} aria-label="Undo last move">
-          Undo
+        <button className={styles.btn} onClick={undo} aria-label="Annuler le dernier coup">
+          Annuler
         </button>
  
       </div>
@@ -590,7 +415,7 @@ export default function Game() {
         />
       </div>
 
-      <div className={styles.board} aria-describedby="board-help" ref={boardRef}>
+      <div className={styles.board} aria-describedby="board-help">
         {board.map((row, r) => (
           <div key={r} className={styles.row}>
             {row.map((val, c) => (

@@ -1,12 +1,12 @@
 import InnerPage, { metadata } from "../../api/games-tools/src/app/games/metrotrade/page";
-import PageShell from "@/components/PageShell";
+import Arcade from "../Arcade";
 
 export { metadata };
 
 export default function Page() {
   return (
-    <PageShell variant="content">
+    <Arcade name="MetroTrade">
       <InnerPage />
-    </PageShell>
+    </Arcade>
   );
 }

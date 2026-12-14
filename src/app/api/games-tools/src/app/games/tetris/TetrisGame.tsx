@@ -1084,11 +1084,11 @@ export default function TetrisGame() {
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = '#fff';
-      const size = Math.max(18, Math.floor(canvas.width / 18));
+      const size = Math.max(10, Math.floor(canvas.width / 15));
       ctx.font = `bold ${size}px system-ui`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2, canvas.width * 0.88);
       ctx.restore();
     }
 
@@ -1109,12 +1109,9 @@ export default function TetrisGame() {
       drawMatrix(player.matrix, player.pos);
       drawParticles();
 
-      if (!isRunning) drawOverlay('Tap ▶️ Start or press Enter');
-      else if (isPaused) drawOverlay('Paused — tap ▶️ or press Enter');
-
-      if (isGameOver) drawOverlay('Game Over — Tap Start or press Enter');
-      if (!isRunning && !isGameOver) drawOverlay('Tap Start or press Enter');
-      else if (isPaused) drawOverlay('Paused — tap Pause or press Enter');
+      if (isGameOver) drawOverlay('Game Over');
+      else if (!isRunning) drawOverlay('Start / Enter');
+      else if (isPaused) drawOverlay('Paused');
       requestAnimationFrame(update);
     }
 

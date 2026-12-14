@@ -97,3 +97,11 @@
 .squareMode .side { min-height: 0; overflow: auto; }
 
 
+
+.container{--ink:#181820;--border:#181820;--accent:#354cff;--portfolio-gradient:#ffdb53;background:transparent;box-shadow:none;padding-block:4px}
+.container .topBar{background:#fffdf5;flex-wrap:wrap;border:2px solid;border-radius:10px;box-shadow:3px 3px;justify-content:center}
+.brand{display:none}
+.container .primary{border:2px solid;box-shadow:2px 2px;font-weight:bold;border-radius:8px}
+.container .controls{justify-content:center}
+.container .controls select,.container .controls input{border-radius:6px}
+
