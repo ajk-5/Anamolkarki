@@ -16,6 +16,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<string | null>(null);
   const [rateLimited, setRateLimited] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -26,6 +27,8 @@ const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
+    setSending(true);
     setStatus(null);
     try {
       const res = await fetch("/api/contact", {
@@ -34,7 +37,10 @@ const ContactSection: React.FC<ContactSectionProps> = ({
         body: JSON.stringify(form),
       });
       if (res.ok) {
-        setStatus("Message sent");
+        const { confirmationSent } = await res.json();
+        setStatus(confirmationSent
+          ? "Message reçu ! Un e-mail de confirmation vous a été envoyé."
+          : "Merci ! Votre message a bien été enregistré.");
         setForm({ name: "", email: "", message: "" });
       } else if (res.status === 429) {
         const data = await res.json();
@@ -45,7 +51,9 @@ const ContactSection: React.FC<ContactSectionProps> = ({
         setStatus(data.error || "Error");
       }
     } catch {
-      setStatus("Error");
+      setStatus("Impossible de confirmer l’envoi. Réessayez plus tard.");
+    } finally {
+      setSending(false);
     }
   };
 
@@ -162,10 +170,10 @@ const ContactSection: React.FC<ContactSectionProps> = ({
                       onChange={handleChange}
                       required
                     />
-                    <button className="btn-primary w-full" type="submit">
-                      Envoyer
+                    <button className="btn-primary w-full" type="submit" disabled={sending}>
+                      {sending ? "Envoi…" : "Envoyer"}
                     </button>
-                    {status && <p className="text-sm text-center text-slate-600">{status}</p>}
+                    {status && <p role="status" className="text-sm text-center text-slate-600">{status}</p>}
                   </form>
                 )}
               </div>
@@ -288,6 +296,7 @@ const ContactSection: React.FC<ContactSectionProps> = ({
                 <button
                   className="btn-primary w-full"
                   type="submit"
+                  disabled={sending}
                 >
                   Send
                 </button>

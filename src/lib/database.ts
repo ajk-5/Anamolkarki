@@ -28,6 +28,15 @@ export async function getContacts() {
   return rows as { id: number; name: string; email: string; message: string; created_at: Date }[];
 }
 
+// Called after inserting the current submission. Limit automatic replies per inbox.
+export async function firstContactThisHour(email: string) {
+  const { rows } = await sql`
+    SELECT COUNT(*) AS count FROM contacts
+    WHERE email = ${email} AND created_at >= NOW() - INTERVAL '1 hour'
+  `;
+  return Number(rows[0].count) === 1;
+}
+
 export async function getContactCountForClient(clientId: string, lookbackHours = 24) {
   await init();
   const { rows } =

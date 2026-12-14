@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { confirmation } from './confirmation';
 
 export interface ContactMessage {
   name: string;
@@ -89,7 +90,7 @@ export async function sendContactEmail({ name, email, message }: ContactMessage)
   const info = await getTransporter(config).sendMail({
     from: `"Portfolio Contact" <${config.from}>`,
     to: config.to,
-    replyTo: `"${safeName.replace(/"/g, "'")}" <${safeEmail}>`,
+    replyTo: { name: safeName, address: safeEmail },
     subject: `New portfolio contact from ${safeName}`,
     text: [
       normalizedMessage,
@@ -113,4 +114,15 @@ export async function sendContactEmail({ name, email, message }: ContactMessage)
     accepted: info.accepted,
     rejected: info.rejected,
   };
+}
+
+export async function sendConfirmation(email: string) {
+  const config = getEmailConfig();
+  const info = await getTransporter(config).sendMail({
+    from: { name: 'Anamol Jang Karki', address: config.from },
+    to: { name: '', address: email },
+    headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' },
+    ...confirmation,
+  });
+  return info.accepted.length > 0;
 }
