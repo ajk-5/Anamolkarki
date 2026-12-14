@@ -1,2 +1,18 @@
 import Link from "next/link";
-export default function SiteFooter(){return <footer className="relative z-10 border-t border-[#d6d7d3] bg-[#f8f6f1] text-[#172c42]"><div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-5 px-6 py-8 text-sm lg:px-0"><p>© {new Date().getFullYear()} Anamol Jang Karki</p><nav aria-label="Liens secondaires" className="flex flex-wrap gap-5"><a href="https://github.com/ajk-5">GitHub</a><a href="https://www.linkedin.com/in/anamoljang/">LinkedIn</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/cookies">Cookies</Link><Link href="/sitemap.xml">Sitemap</Link></nav></div></footer>}
+export default function SiteFooter() {
+  return (
+    <footer className="foot">
+      <div className="wrap">
+        <p>© {new Date().getFullYear()} Anamol Jang Karki</p>
+        <nav aria-label="Liens secondaires" className="flex flex-wrap gap-5">
+          <a href="https://github.com/ajk-5">GitHub</a>
+          <a href="https://www.linkedin.com/in/anamoljang/">LinkedIn</a>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/cookies">Cookies</Link>
+          <Link href="/sitemap.xml">Sitemap</Link>
+        </nav>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,447 @@
+body {
+  --font-display: "Times New Roman", Times;
+  --font-body: Arial, Helvetica;
+  --ink: #181820;
+  --blue: #354cff;
+  --paper: #fffdf5;
+  --portfolio-ink: var(--ink);
+  --portfolio-border: var(--ink);
+  --portfolio-paper: rgb(255 255 255 / 68%);
+  --portfolio-radius: 14px;
+  --portfolio-inner-radius: 10px;
+  --portfolio-shadow: 4px 4px var(--ink);
+  color: var(--ink);
+  background: #edf5ff;
+  --glass: linear-gradient(115deg, #ffffffbf, #ffffff54);
+}
+@media screen {
+  .glass-motion {
+    position: fixed;
+    inset: -6vh -6vw;
+    pointer-events: none;
+    background:
+      linear-gradient(125deg, transparent 36%, #ffffff78 48%, transparent 57%),
+      radial-gradient(ellipse 52% 62% at 80% 34%, #b4a1ff, transparent 95%),
+      radial-gradient(ellipse 56% 65% at 102% 78%, #ffbadd, transparent 90%),
+      radial-gradient(ellipse 62% 65% at 5% 90%, #94f5e1, transparent 88%),
+      radial-gradient(ellipse 65% 58% at 15% 0%, #b9ddff, transparent 90%);
+  }
+}
+@media screen and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .glass-motion {
+    transition: transform 650ms ease-out;
+  }
+  .glass-motion > div {
+    position: absolute;
+    top: 6vh;
+    left: 6vw;
+    width: clamp(370px, 42vw, 760px);
+    aspect-ratio: 1;
+    opacity: 0;
+    background: radial-gradient(closest-side, #ffffffc9, #ffffff59 42%, transparent);
+    transition: transform 180ms ease-out, opacity 350ms;
+  }
+}
+::selection {
+  background: #ffdb53;
+  color: black;
+}
+.wrap {
+  width: min(88%, 1180px);
+  margin: auto;
+}
+.mast,
+.foot {
+  position: relative;
+  z-index: 30;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(130%);
+  border-bottom: 1px solid #ffffffeb;
+  box-shadow: 0 5px 26px #34398010;
+}
+.mast .wrap,
+.foot .wrap,
+.mast nav,
+.brand,
+.key,
+.row,
+.actions,
+.place,
+.bar {
+  display: flex;
+  align-items: center;
+}
+.mast .wrap,
+.foot .wrap,
+.row,
+.bar {
+  justify-content: space-between;
+}
+.mast .wrap {
+  height: 84px;
+}
+.brand {
+  font: bold 33px Times;
+  letter-spacing: -2px;
+  gap: 10px;
+}
+.brand span {
+  background: var(--blue);
+  color: white;
+  font: bold 22px monospace;
+  letter-spacing: -1px;
+  padding: 4px 6px 6px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+}
+.mast nav {
+  gap: clamp(20px, 3vw, 48px);
+  font-size: 15px;
+  font-weight: 600;
+}
+.mast nav a[aria-current],
+.mast nav a:hover,
+.foot a:hover,
+#contact a:hover {
+  color: var(--blue);
+  text-decoration: underline 2px;
+  text-underline-offset: 7px;
+}
+.key,
+.search,
+.cards article,
+.portfolio-page .portfolio-action {
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  border-radius: 9px;
+  background: white;
+}
+.key {
+  padding: 0 21px;
+  gap: 17px;
+  font-size: 15px;
+  font-weight: 600;
+  height: 49px;
+  transition: 0.16s;
+}
+.key span {
+  font-size: 21px;
+}
+.contact {
+  background: #ffdb53;
+  height: 42px;
+}
+.toggle {
+  display: none;
+}
+#intro {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding: clamp(48px, 5vw, 82px) 0;
+}
+.place,
+.bar {
+  font: 600 13px monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  gap: 11px;
+}
+.place i {
+  width: 13px;
+  height: 13px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #57ed98;
+}
+.folio h1 {
+  font-size: clamp(60px, 8.5vw, 116px);
+  letter-spacing: -0.069em;
+  line-height: 0.89;
+  margin: 24px 0;
+}
+.folio > h1 {
+  margin-top: 60px;
+}
+.folio h1 .surname {
+  color: var(--blue);
+}
+.folio h1 span {
+  color: #ff659f;
+}
+.role {
+  font-size: clamp(21px, 2vw, 29px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.bio {
+  max-width: 480px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #45454d;
+  margin-top: 10px;
+}
+.actions {
+  gap: 18px;
+  margin-top: 28px;
+}
+.actions a:first-child {
+  background: var(--blue);
+  color: white;
+}
+.computer {
+  width: 100%;
+  transition: transform 0.2s;
+}
+.computer:hover {
+  transform: rotate(2deg);
+}
+.computer:active {
+  transform: scale(0.97);
+}
+.eyes {
+  transform-origin: center;
+  animation: blink 4s infinite;
+}
+@keyframes blink {
+  47%,
+  52% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.04);
+  }
+}
+.editorial-section {
+  padding: 38px 0 52px;
+  border-top: 2px solid;
+}
+.folio h2 {
+  font-size: clamp(34px, 4vw, 56px);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.row {
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.row a,
+.info a,
+#contact a {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.row h2:before {
+  content: "✳";
+  color: var(--blue);
+  margin-right: 14px;
+  font: 1em Arial;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
+  padding-bottom: 24px;
+}
+.cards article {
+  overflow: hidden;
+  transition: 0.2s;
+}
+.cards article:hover,
+.key:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 5px 6px var(--ink);
+}
+.bar {
+  border-bottom: 2px solid;
+  padding: 7px 15px;
+  font-size: 12px;
+}
+.bar b {
+  font: 22px Arial;
+}
+.cover {
+  padding: 28px 20px;
+  min-height: 165px;
+}
+.cover h3 {
+  font: bold clamp(28px, 2.7vw, 39px) Times;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.cards summary {
+  list-style: none;
+  cursor: pointer;
+}
+.cards details[open] b {
+  transform: rotate(45deg);
+}
+.info {
+  padding: 20px;
+  background: white;
+  border-top: 2px solid;
+  font-size: 15px;
+}
+.info ul {
+  list-style: disc;
+  margin: 16px;
+}
+.info a {
+  display: block;
+  margin-top: 15px;
+}
+.search {
+  width: min(100%, 500px);
+  margin: 12px 0 36px;
+  padding: 14px;
+}
+#about ~ section h3 {
+  font-size: 23px;
+}
+.foot {
+  border-top: 2px solid;
+  border-bottom: none;
+  font-size: 14px;
+}
+.foot .wrap {
+  padding: 32px 0;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+@media screen {
+  .portfolio-page {
+    padding-top: 48px;
+    padding-bottom: 64px;
+    max-width: 1244px;
+  }
+  .portfolio-page .portfolio-frame,
+  .portfolio-page .portfolio-surface {
+    border: 2px solid;
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    border-color: #ffffffcf;
+    box-shadow: inset 0 1px white, 0 12px 40px #36358422;
+    padding: 12px;
+  }
+  .portfolio-frame:before {
+    display: none;
+  }
+  .portfolio-page .portfolio-panel,
+  .portfolio-page .portfolio-workspace {
+    border: 2px solid;
+    box-shadow: none;
+  }
+  .portfolio-page .portfolio-heading,
+  .portfolio-panel main > div:first-child > h1 {
+    font: normal clamp(40px, 6vw, 80px)/1 var(--font-display);
+    letter-spacing: -0.055em;
+  }
+  .portfolio-page .portfolio-kicker {
+    background: #ffdb53;
+    border-radius: 5px;
+    color: var(--ink);
+    font-family: monospace;
+  }
+  .portfolio-page .portfolio-field {
+    border: 1px solid;
+    border-radius: 7px;
+  }
+  .portfolio-panel main > ul[class*="list"] > li {
+    border: 2px solid;
+    box-shadow: 3px 3px;
+    background: #ffdb53;
+  }
+  .portfolio-panel main > ul[class*="list"] > li:nth-child(2n) {
+    background: #ffadd3;
+  }
+  .portfolio-panel main > ul[class*="list"] > li:nth-child(3n) {
+    background: #9cedca;
+  }
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wrap {
+    width: 92%;
+  }
+  .mast nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .mast .wrap {
+    height: 68px;
+    gap: 18px;
+  }
+  .mast nav {
+    display: none;
+  }
+  .mast nav.shown {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    background: var(--paper);
+    padding: 24px;
+    border-block: 2px solid;
+  }
+  .toggle {
+    display: block;
+    font-weight: bold;
+  }
+  .contact {
+    margin-left: auto;
+  }
+  #intro {
+    grid-template-columns: 1fr;
+    padding: 40px 0 24px;
+  }
+  .folio h1 {
+    font-size: 15vw;
+  }
+  .computer {
+    max-width: 430px;
+    margin: 15px auto 0;
+  }
+  .key {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .foot nav {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .wrap {
+    width: 89%;
+  }
+  .row a {
+    font-size: 14px;
+  }
+  .portfolio-page .portfolio-frame {
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eyes {
+    animation: none;
+  }
+  .computer,
+  .key,
+  .cards article {
+    transition: none;
+  }
+}
+@media print {
+  .mast,
+  .foot {
+    display: none;
+  }
+}

@@ -54,3 +54,11 @@
 .previewBox { display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.2); padding: 1rem; border-radius: 16px; }
 
 .tip { margin-top: 1rem; font-size: 0.875rem; color: #9ca3af; }
+
+.controls,.preview { min-width:0; overflow-wrap:anywhere; }
+.previewBox canvas, .previewBox svg { max-width:100%; height:auto; }
+@media(max-width:600px){
+.wrapper { padding:0; }
+.header { flex-wrap:wrap; gap:12px; }
+.controls,.preview,.previewBox { padding:10px; }
+}

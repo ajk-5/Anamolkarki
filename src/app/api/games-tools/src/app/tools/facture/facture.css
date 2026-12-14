@@ -332,7 +332,7 @@
 
 .facture-root .invoice-table-empty {
   color: #9ca3af;
-  font-style: italic;
+  font-style: normal;
 }
 
 .facture-root .invoice-totals-wrapper {

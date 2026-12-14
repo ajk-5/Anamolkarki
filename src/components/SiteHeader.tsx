@@ -1,5 +1,59 @@
 "use client";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
-const items=[["/","Accueil"],["/#education","À propos"],["/projects","Projets"],["/tools","Outils"],["/games","Jeux"],["/contact","Contact"]];
-export default function SiteHeader(){const path=usePathname();return <header className="relative z-50 border-b border-[#d6d7d3] bg-[#f8f6f1] text-[#172c42]"><div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-5 px-6 py-6 lg:px-0"><Link href="/" className="font-display text-xl font-bold tracking-tight">Anamol Jang Karki<span className="block font-sans text-xs font-normal tracking-normal">Développeur Full Stack &amp; IA</span></Link><nav aria-label="Navigation principale" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">{items.map(([href,label])=>{const active=href==="/"?path==="/":!href.includes("#")&&(path===href||path.startsWith(href+"/"));return <Link key={href} href={href} aria-current={active?"page":undefined} className={active?"underline underline-offset-8":"hover:underline underline-offset-8"}>{label}</Link>})}</nav></div></header>}
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+const items = [
+  ["/", "Accueil"],
+  ["/projects", "Projets"],
+  ["/tools", "Outils"],
+  ["/games", "Jeux"],
+  ["/#about", "À propos"],
+];
+export default function SiteHeader() {
+  const path = usePathname();
+  const [open, set] = useState(false);
+  return (
+    <header className="mast">
+      <div className="wrap">
+        <Link href="/" className="brand" onClick={() => set(false)}>
+          <span>&gt;_</span> AJK
+        </Link>
+        <nav
+          aria-label="Navigation principale"
+          id="menu"
+          className={open ? "shown" : ""}
+        >
+          {items.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => set(false)}
+              aria-current={
+                path === href || path.startsWith(href + "/")
+                  ? "page"
+                  : undefined
+              }
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <Link
+          className="key contact"
+          href="/contact"
+          onClick={() => set(false)}
+        >
+          Contact <span>↗</span>
+        </Link>
+        <button
+          aria-controls="menu"
+          aria-expanded={open}
+          className="toggle"
+          onClick={() => set(!open)}
+        >
+          {open ? "Fermer" : "Menu"}
+        </button>
+      </div>
+    </header>
+  );
+}

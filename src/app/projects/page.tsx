@@ -1,4 +1,11 @@
-import { PROJECTS } from "@/lib/projects";
-const colors=["#e4d8c8","#cddde4","#dcd7e7","#d8e2d4","#ead8ce","#dbe0e6"];
-function ProjectGrid({all=false}:{all?:boolean}){return <div className="editorial-grid">{(all?PROJECTS:PROJECTS.slice(0,6)).map((p,i)=><article key={p.shortTitle} className="editorial-card"><a href={all?"#detail-"+i:"/projects#detail-"+i} className="block"><div className="editorial-cover" style={{background:colors[i%colors.length]}}><span className="text-xs tracking-widest uppercase">{String(i+1).padStart(2,"0")} / Portfolio</span><strong>{p.shortTitle}</strong><span className="text-sm">{p.stack.slice(0,3).join(" · ")} <span aria-hidden="true">↗</span></span></div><h3 className="mt-4 text-xl font-semibold">{p.shortTitle}</h3><p className="mt-1 text-sm">{p.title.split(" — ").slice(1).join(" — ")}</p></a>{all&&<details id={"detail-"+i} className="mt-4 border-t border-slate-300 pt-3" open><summary className="cursor-pointer text-sm font-bold">Détails du projet</summary><p className="mt-3 text-sm">{p.role} · {p.period}</p><ul className="mt-3 space-y-2 text-sm">{p.description.map(d=><li key={d}>{d}</li>)}</ul><p className="mt-3 text-sm font-bold">{p.stack.join(" · ")}</p><div className="mt-4 flex flex-wrap gap-4 text-sm underline">{p.caseStudyHref&&<a href={p.caseStudyHref}>Étude de cas ↗</a>}{p.liveUrl&&<a href={p.liveUrl} target="_blank" rel="noopener noreferrer">Voir le projet ↗</a>}</div></details>}</article>)}</div>}
-export default function ProjectsPage(){return <main className="editorial"><div className="editorial-inner"><section className="py-12"><p className="mb-4 text-xs uppercase tracking-[.25em]">Portfolio / 2023 — aujourd’hui</p><h1>Mes projets.</h1><p className="mt-5 max-w-xl text-lg">Développement web, intelligence artificielle et applications logicielles.</p></section><ProjectGrid all/></div></main>}
+import ProjectGrid from "@/components/ProjectGrid";
+export default function ProjectsPage() {
+  return (
+    <main className="wrap folio">
+      <h1>
+        Mes projets<span>.</span>
+      </h1>
+      <ProjectGrid all />
+    </main>
+  );
+}

@@ -1,13 +1,12 @@
-
-import "../styles/globals.css";
+import GlassMotion from "@/components/GlassMotion";
+﻿import "../styles/globals.css";
+import "../styles/studio.css";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import AuroraBackground from "@/components/AuroraBackground";
-import GridPattern from "@/components/GridPattern";
+
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { Atkinson_Hyperlegible, Fraunces } from "next/font/google";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -68,45 +67,29 @@ export const metadata: Metadata = {
   },
 };
 
-const atkinson = Atkinson_Hyperlegible({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-<html lang="en">
-  <head>
-    <meta name="google-adsense-account" content="ca-pub-2858608482723109" />
-  </head>
+    <html lang="fr">
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-2858608482723109" />
+      </head>
 
-  <body className={`${atkinson.variable} ${fraunces.variable} antialiased`}>
-    {/* Global visual backdrop */}
-    <AuroraBackground />
-    <GridPattern />
-    <div className="noise-overlay" />
-    <SiteHeader />
+      <body>
+        <GlassMotion />
+        <SiteHeader />
 
-    <div className="relative z-10 min-h-[calc(100vh-140px)]">
-      {children}
-    </div>
+        <div className="relative z-10 min-h-[calc(100vh-140px)]">
+          {children}
+        </div>
 
-    <SiteFooter />
-    <SpeedInsights />
-    <Analytics />
-  </body>
-</html>
+        <SiteFooter />
+        <SpeedInsights />
+        <Analytics />
+      </body>
+    </html>
   );
 }
