@@ -66,6 +66,8 @@
   min-width: 0;
 }
 .poster {
+  /* Keep the title above its artwork but below the next page during a swipe. */
+  isolation: isolate;
   color: white;
   align-items: center;
   overflow: hidden;
