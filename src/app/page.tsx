@@ -72,38 +72,37 @@ const education: Education[] = [
   },
 ];
 
-// Keep your existing SOFT skills section intact
 const skills: Skills = {
   soft: [
     {
       name: "RÉSOLUTION DE PROBLÈMES",
       icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#164e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z'/><path d='M12 14l4-4'/><path d='M12 14l-4-4'/></svg>",
       description:
-        "J'aime résoudre des problèmes et trouver des solutions efficaces. J'ai un bon raisonnement logique et une forte capacité d'analyse...",
+        "Quand une fonctionnalité ne marche pas, je commence par reproduire le problème. Je vérifie ensuite ce que l’interface envoie à l’API et ce que la base de données renvoie.",
     },
     {
       name: "COMMUNICATION",
       icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#164e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/></svg>",
       description:
-        "Français : niveau B2 ; anglais : TOEIC 875/990 ; népalais : langue maternelle.",
+        "Le népalais est ma langue maternelle. Je travaille aussi en français (B2) et en anglais (875/990 au TOEIC).",
     },
     {
       name: "ADAPTABILITÉ",
       icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#164e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 4h16v16H4z'/><path d='M9 9l6 6'/><path d='M15 9l-6 6'/></svg>",
       description:
-        "Je m'adapte facilement aux nouvelles situations et environnements. Arrivé en France en 2020...",
+        "Depuis mon arrivée en France en 2020, j’ai appris à étudier en français et à trouver ma place dans de nouvelles équipes.",
     },
     {
       name: "TRAVAIL D'ÉQUIPE",
       icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#164e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87'/><path d='M16 3.13a4 4 0 0 1 0 7.75'/></svg>",
       description:
-        "J'ai travaillé sur plusieurs projets en équipe et je connais bien les méthodes Agiles et Scrum...",
+        "Mes projets en équipe m’ont appris à découper le travail en tâches et à signaler les difficultés assez tôt pour qu’on puisse les résoudre ensemble.",
     },
     {
       name: "GESTION DU TEMPS",
       icon: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#164e63' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>",
       description:
-        "Je sais bien gérer mon temps et équilibrer ma vie scolaire et professionnelle...",
+        "En parallèle de mes études, je gère mes missions en indépendant, les échanges avec mes clients et la facturation.",
     },
   ],
 };
@@ -423,7 +422,72 @@ export default function Home() {
           </div>
           <Magazine />
         </section>
-        <div id="about" />
+        <section
+          id="about"
+          className="editorial-section"
+          aria-labelledby="about-title"
+        >
+          <h2 id="about-title">À propos</h2>
+          <div className="mt-6 grid gap-8 lg:grid-cols-[2fr_3fr] lg:gap-16">
+            <div>
+              <p className="text-xl leading-snug md:text-2xl">
+                Je cherche un{" "}
+                <strong>stage ou une alternance en développement web</strong> à
+                partir de <strong>janvier 2027</strong>.
+              </p>
+              <p className="mt-4 leading-relaxed">
+                Je prépare un bachelor en informatique à l’EFREI (bac +3),
+                parcours Web et intelligence artificielle. En alternance, mon
+                rythme est de{" "}
+                <strong>
+                  deux semaines en entreprise et une semaine à l’école
+                </strong>
+                .
+              </p>
+              <div className="mt-6 flex flex-wrap gap-6 font-bold underline-offset-4">
+                <Link className="underline" href="/contact">
+                  Me contacter
+                </Link>
+                <a className="underline" href="/cv/cv_ANAMOL_KARKI.pdf">
+                  Consulter mon CV
+                </a>
+              </div>
+            </div>
+            <div className="space-y-4 leading-relaxed">
+              <p>
+                Ce que j’aime dans le développement, c’est pouvoir suivre une
+                fonctionnalité de bout en bout. Sur{" "}
+                <Link
+                  className="font-bold underline underline-offset-4"
+                  href="/90stimes.com"
+                >
+                  90sTimes
+                </Link>
+                , j’ai travaillé sur le parcours d’un article, de sa rédaction à
+                sa publication. J’ai relié l’interface Next.js à une API REST en
+                ASP.NET Core et à une base PostgreSQL.
+              </p>
+              <p>
+                À l’EFREI, mon équipe et moi avons développé{" "}
+                <Link
+                  className="font-bold underline underline-offset-4"
+                  href="/projects#detail-1"
+                >
+                  NexoraSafeRoad
+                </Link>{" "}
+                avec React, TypeScript et Python. Quand le système détecte un
+                accident potentiel, il présente un extrait vidéo et sa
+                localisation pour qu’une personne puisse vérifier l’alerte.
+              </p>
+              <p>
+                J’aimerais rejoindre une équipe où je pourrai développer des
+                interfaces, faire évoluer des API et corriger des bugs. J’ai
+                aussi envie de progresser en lisant le code des autres et en
+                discutant de mes choix lors des revues de code.
+              </p>
+            </div>
+          </div>
+        </section>
         <section id="experiences" className="editorial-section">
           <h2>Expérience</h2>
           {experiences.map((e) => (
