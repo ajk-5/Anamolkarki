@@ -72,6 +72,12 @@ export default function Computer() {
         />
         <path d="M351 97l53 -24v138q0 17 -16 25l-37 17Z" fill="url(#dots)" />
         <rect x="114" y="73" width="240" height="190" rx="24" />
+        <path
+          fill="#fff"
+          stroke="#7995b9"
+          strokeWidth="1.5"
+          d="M121 81Q121 69 143 68Q157 56 185 61Q207 48 231 63Q273 54 291 68Q329 60 345 81Q325 76 317 80T289 80Q274 76 266 82Q262 91 257 82Q247 77 218 82Q200 86 180 81T145 82Q131 85 121 81Z"
+        />
         <rect x="132" y="91" width="204" height="143" rx="23" fill="#b4a5c5" />
         <rect
           x="139"

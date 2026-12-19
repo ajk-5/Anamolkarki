@@ -1,0 +1,378 @@
+.magazine {
+  max-width: 1000px;
+  margin: 40px auto 0;
+}
+.book {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  aspect-ratio: 2.08;
+
+  border-radius: 3px 6px 6px 3px;
+  box-shadow:
+    0 1px #999eac,
+    0 3px #fff,
+    0 4px #a5a9b5,
+    0 6px #fff,
+    0 7px #959bab,
+    0 10px #263145,
+    0 18px 24px #121b3730;
+  overflow: visible;
+}
+.book:active {
+  cursor: grabbing;
+}
+.sheet,
+.spread {
+  position: absolute;
+  inset: 0;
+}
+.spread {
+  background: #fafbfc;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.spread:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0001,
+    transparent 1%,
+    transparent 36%,
+    #0001 44%,
+    #0003 49%,
+    #17162d66 49.9%,
+    #fff9 50%,
+    #0003 50.2%,
+    #0001 53%,
+    transparent 64%,
+    transparent 98%,
+    #0001
+  );
+}
+
+.poster,
+.copy {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+}
+.poster {
+  color: white;
+  align-items: center;
+  overflow: hidden;
+}
+.poster svg {
+  position: absolute;
+  width: 95%;
+  stroke: #fff9;
+  fill: none;
+  stroke-width: 0.7;
+}
+.poster strong {
+  font:
+    bold min(5vw, 58px)/1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  z-index: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.copy {
+  padding: 7% 10%;
+  gap: clamp(10px, 1.6vw, 24px);
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+.copy h3 {
+  font-size: clamp(28px, 3.2vw, 45px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.copy a {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  width: fit-content;
+}
+.reader {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  align-items: center;
+}
+.reader button {
+  padding: 10px 0;
+  font-weight: bold;
+}
+.reader button:disabled {
+  opacity: 0.45;
+}
+.reader button:enabled:hover,
+.copy a:hover,
+.sound:hover {
+  color: var(--blue);
+}
+@media (max-width: 900px) {
+  .book {
+    aspect-ratio: 1.75;
+  }
+}
+@media (max-width: 700px) {
+  .book {
+    height: 540px;
+    aspect-ratio: auto;
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    grid-template-rows: 40% 60%;
+  }
+  .poster svg {
+    width: 260px;
+  }
+  .poster strong {
+    font-size: 10vw;
+  }
+  .copy {
+    padding: 18px 7%;
+    gap: 14px;
+  }
+  .spread:after {
+    display: none;
+  }
+  .magazine {
+    margin-top: 32px;
+  }
+}
+.magazine .copy {
+  line-height: 1.35;
+}
+.curl {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  z-index: 3;
+}
+.paper-strip {
+  position: absolute;
+  height: 100%;
+  transform-origin: left center;
+  overflow: hidden;
+}
+.paper-print {
+  position: absolute;
+  height: 100%;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .book {
+    aspect-ratio: auto;
+    height: 425px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1150px) {
+  .book {
+    aspect-ratio: auto;
+    height: 475px;
+  }
+}
+.instrument,
+.chimes,
+.chime-controls,
+.tune,
+.sound {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.instrument {
+  gap: clamp(8px, 2vw, 28px);
+}
+.chimes {
+  height: 76px;
+  width: min(440px, 72%);
+  touch-action: pan-y;
+}
+.chimes button {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  color: #ffbb25;
+}
+.chimes button:nth-child(4n + 2) {
+  color: #098056;
+}
+.chimes button:nth-child(4n) {
+  color: #d72a35;
+}
+.chimes span {
+  width: min(96%, 33px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top;
+  pointer-events: none;
+}
+.chimes span:before {
+  content: "";
+  background: #93531c;
+  flex: 1;
+  width: 1.5px;
+}
+.chimes svg {
+  width: 100%;
+  max-height: 90%;
+  filter: drop-shadow(1px 2px 0 #46222333);
+}
+.chimes button:hover svg,
+.chimes button:focus-visible svg {
+  filter: brightness(1.13) drop-shadow(1px 3px 1px #46222355);
+}
+.chime-controls {
+  gap: 9px;
+}
+.tune {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  background: #ffdb53;
+  box-shadow: 2px 2px var(--ink);
+}
+.tune:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+.sound {
+  gap: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  min-width: 122px;
+  min-height: 42px;
+}
+.snow-home #intro {
+  padding-top: clamp(18px, 2vw, 40px);
+}
+.snow-home .row h2:before {
+  display: none;
+}
+.snow-home .actions a,
+.magazine,
+body:has(.snow-home) .mast .contact {
+  position: relative;
+  overflow: visible;
+}
+
+.snow-home .actions a:before,
+.magazine .book:before,
+body:has(.snow-home) .mast .contact:before {
+  content: "";
+  position: absolute;
+  inset: -19px -3px auto;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2;
+  background: url(/images/snowcap.svg) center/100% 100% no-repeat;
+}
+.snow-home .actions a:before,
+body:has(.snow-home) .mast .contact:before {
+  height: 15px;
+  top: -11px;
+}
+.magazine .book:before {
+  background-size: 33.333% 100%;
+  background-repeat: repeat-x;
+}
+.snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: 15;
+  color: white;
+}
+.snowfall span {
+  position: absolute;
+  top: -28px;
+  animation: snowfall linear infinite;
+  text-shadow: 0 1px 2px #557fab88;
+}
+.snowfall span:empty {
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #6a92c957;
+}
+@keyframes snowfall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  30% {
+    transform: translate(26px, 32vh) rotate(80deg);
+  }
+  70% {
+    transform: translate(-24px, 74vh) rotate(155deg);
+  }
+  100% {
+    transform: translate(12px, calc(100vh + 44px)) rotate(245deg);
+  }
+}
+@media (max-width: 600px) {
+  .snowfall span:nth-child(even) {
+    display: none;
+  }
+  .sound {
+    min-width: 32px;
+  }
+  .sound span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .chime-controls {
+    gap: 4px;
+  }
+  .chimes {
+    height: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .snowfall {
+    display: none;
+  }
+}
+.turn-tip {
+  margin: 28px auto 0;
+  text-align: center;
+  font-size: 14px;
+}
+.magazine .book[data-turning="false"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    #c4c6cf 50%,
+    #fff 69%,
+    #9da2af 74%,
+    #eee 87%
+  );
+  filter: drop-shadow(-2px -2px 3px #0002);
+  pointer-events: none;
+}

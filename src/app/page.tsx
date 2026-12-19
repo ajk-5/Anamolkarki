@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { PROJECTS } from "@/lib/projects";
 import Computer from "@/components/Computer";
-import ProjectGrid from "@/components/ProjectGrid";
+import Chimes from "@/components/Chimes";
+import Magazine from "@/components/Magazine";
+import Snow from "@/components/Snow";
+import "./winter.css";
 interface Experience {
   title: string;
   location: string;
@@ -380,12 +383,16 @@ const TECH = {
 
 export default function Home() {
   return (
-    <main className="wrap folio">
+    <main className="wrap folio snow-home">
+      <Snow />
+      <div className="instrument">
+        <Chimes />
+      </div>
       <div>
         <section id="intro">
           <div>
             <p className="place">
-              <i /> Paris, France · EFREI
+              <i /> Paris, France / EFREI
             </p>
             <h1>
               Anamol Jang
@@ -403,7 +410,7 @@ export default function Home() {
                 Mes projets <span>↓</span>
               </a>
               <a className="key" href="/cv/cv_ANAMOL_KARKI.pdf">
-                Mon CV <span>↗</span>
+                Mon CV
               </a>
             </div>
           </div>
@@ -412,9 +419,9 @@ export default function Home() {
         <section id="projects" className="editorial-section">
           <div className="row">
             <h2>Projets sélectionnés</h2>
-            <Link href="/projects">Tous les projets ({PROJECTS.length}) ↗</Link>
+            <Link href="/projects">Tous les projets ({PROJECTS.length})</Link>
           </div>
-          <ProjectGrid />
+          <Magazine />
         </section>
         <div id="about" />
         <section id="experiences" className="editorial-section">
@@ -461,18 +468,18 @@ export default function Home() {
           <h2>Stack technique</h2>
           {Object.entries(TECH).map(([key, items]) => (
             <p key={key} className="mt-4 border-b border-slate-300 pb-4">
-              {items.map((i) => i.name).join(" · ")}
+              {items.map((i) => i.name).join(" / ")}
             </p>
           ))}
         </section>
         <section id="contact" className="editorial-section">
           <h2>Travaillons ensemble.</h2>
           <div className="mt-6 flex flex-wrap gap-6">
-            <Link href="/contact">Contact ↗</Link>
-            <a href="https://github.com/ajk-5">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/anamoljang/">LinkedIn ↗</a>
+            <Link href="/contact">Contact</Link>
+            <a href="https://github.com/ajk-5">GitHub</a>
+            <a href="https://www.linkedin.com/in/anamoljang/">LinkedIn</a>
             <a href="/cv/cv_ANAMOL_KARKI.pdf" download>
-              Télécharger le CV ↗
+              Télécharger le CV
             </a>
           </div>
         </section>
